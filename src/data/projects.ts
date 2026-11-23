@@ -61,13 +61,13 @@ export const projectsData: ProjectItem[] = [
     name: "Natural Wonder Trees",
     domain: "naturalwondertrees.com",
     url: "https://naturalwondertrees.com/",
-    tags: ["Website"],
+    tags: ["Website", "Social Media Content"],
     description:
-      "Portland and Tualatin tree care and landscape management site for Natural Wonders Tree Service LLC featuring service breakdowns, photo gallery, and instant quote requests.",
+      "Portland and Tualatin tree care and landscape management site for Natural Wonders Tree Service LLC featuring service breakdowns, photo gallery, instant quote requests, and social media content creation.",
     imageUrl: "/projects/natural-wonders.png",
     imageAlt:
       "Live homepage screenshot of Natural Wonders Tree Service LLC showing navigation, phone contact, and hero banner",
-    categories: ["website"],
+    categories: ["website", "social"],
     accentColor: "emerald",
   },
   {
