@@ -9,6 +9,7 @@ import { ExperienceSection } from '@/components/sections/ExperienceSection';
 import { EducationSection } from '@/components/sections/EducationSection';
 import { ContactSection } from '@/components/sections/ContactSection';
 import { Footer } from '@/components/sections/Footer';
+import { AiChatbot } from '@/components/sections/AiChatbot';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { ScrollAnimations } from '@/components/motion/ScrollAnimations';
 
@@ -29,6 +30,7 @@ export default function HomePage() {
         <ContactSection />
       </main>
       <Footer />
+      <AiChatbot />
     </SmoothScroll>
   );
 }
