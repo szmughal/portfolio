@@ -46,7 +46,7 @@ export const projectsData: ProjectItem[] = [
     id: "janglee-painting",
     name: "Janglee Painting",
     domain: "jangleepainting.com",
-    url: "http://www.jangleepainting.com/",
+    url: "https://jangleepainting.com/",
     tags: ["Website", "Social Media Content"],
     description:
       "Residential and commercial interior/exterior painting contractor website for Jang Lee Painting LLC with service showcases, offers, renovation booking, and social media content creation.",
@@ -88,7 +88,7 @@ export const projectsData: ProjectItem[] = [
     id: "duncan-brooke",
     name: "Duncan Brooke",
     domain: "duncanbrooke.co.za",
-    url: "http://duncanbrooke.co.za/",
+    url: "https://duncanbrooke.co.za/",
     tags: ["Website"],
     description:
       "Personalised accounting, tax management, payroll, and financial advisory website for DuncanBrooke Accounting Services in Alberton, South Africa.",
@@ -125,5 +125,19 @@ export const projectsData: ProjectItem[] = [
       "Live terminal dashboard screenshot of GrowMore PSX financial intelligence and wealth management platform",
     categories: ["website"],
     accentColor: "emerald",
+  },
+  {
+    id: "piano-keys",
+    name: "Piano Keys",
+    domain: "pianokeys.org",
+    url: "https://pianokeys.org/",
+    tags: ["Website"],
+    description:
+      "Private studio and in-home piano instruction website for Piano Keys featuring structured weekly lesson tiers, repertoire training, gallery showcase, and callback booking.",
+    imageUrl: "/projects/piano-keys.png",
+    imageAlt:
+      "Live homepage screenshot of Piano Keys showing piano lessons with Irina and sidebar navigation",
+    categories: ["website"],
+    accentColor: "slate",
   },
 ];

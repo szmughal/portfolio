@@ -156,7 +156,7 @@ export function HeroVideoShowcase() {
         </div>
 
         <span className="text-[11px] font-mono text-slate-400 hidden sm:inline shrink-0">
-          Intro • Statement Ops • 8 Sites
+          Intro • Statement Ops • 9 Sites
         </span>
       </div>
     </div>
