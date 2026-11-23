@@ -7,6 +7,7 @@ import { ArrowRight, ArrowUpRight, Check, Copy, AlertCircle, CheckCircle2, Loade
 import { contactSchema, type ContactFormData } from '@/lib/validations/contact';
 import { personalData } from '@/data/personal';
 import { cn } from '@/lib/utils';
+import { Eyebrow } from '@/components/ui/Section';
 
 const SCOPES: Array<{ value: ContactFormData['scope']; label: string }> = [
   { value: 'enterprise-role', label: 'IT Manager / enterprise role' },
@@ -82,20 +83,41 @@ export const ContactSection: React.FC = () => {
   return (
     <section id="contact" aria-labelledby="contact-heading" className="border-t border-line">
       <div className="shell py-20 sm:py-28 lg:py-32">
-        <p className="eyebrow" data-reveal>
-          <span className="text-signal">07</span>
-          <span aria-hidden="true"> — </span>Contact
-        </p>
+        <div data-reveal>
+          <Eyebrow index="08" label="Contact" />
+        </div>
 
-        <div className="mt-8 grid gap-16 lg:grid-cols-12 lg:gap-10">
+        <div className="relative mt-8" data-reveal>
+          <h2
+            id="contact-heading"
+            className="font-display text-[3.25rem] font-black leading-[0.9] tracking-[-0.055em] text-fg sm:text-8xl lg:text-[8.5rem]"
+          >
+            Let&apos;s build
+            <br />
+            <span className="text-fg-subtle">something</span> <span className="accent font-normal text-signal">reliable.</span>
+          </h2>
+          <a
+            href={`mailto:${personalData.email}`}
+            aria-label="Say hello by email"
+            className="group absolute -top-6 right-0 hidden h-36 w-36 place-items-center lg:grid"
+          >
+            <svg viewBox="0 0 100 100" className="spin-slow absolute inset-0 h-full w-full" aria-hidden="true">
+              <defs>
+                <path id="badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
+              </defs>
+              <text className="fill-fg-muted font-mono" style={{ fontSize: 9, letterSpacing: 3 }}>
+                <textPath href="#badge-circle">SAY HELLO · LET&apos;S TALK · SAY HELLO · LET&apos;S TALK ·</textPath>
+              </text>
+            </svg>
+            <span className="grid h-14 w-14 place-items-center rounded-full bg-signal text-signal-ink transition-transform duration-300 group-hover:rotate-45">
+              <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
+            </span>
+          </a>
+        </div>
+
+        <div className="mt-16 grid gap-16 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6" data-reveal>
-            <h2
-              id="contact-heading"
-              className="font-display text-5xl font-medium leading-[0.98] tracking-[-0.045em] text-fg sm:text-7xl lg:text-[5.25rem]"
-            >
-              Let&apos;s build something <span className="text-signal">reliable.</span>
-            </h2>
-            <p className="mt-8 max-w-md text-base leading-relaxed text-fg-muted sm:text-lg">
+            <p className="max-w-md text-base leading-relaxed text-fg-muted sm:text-lg">
               Hiring an IT Manager, stabilising a network, rolling out Odoo, or automating a manual
               workflow — tell me what you&apos;re working on.
             </p>
@@ -103,10 +125,10 @@ export const ContactSection: React.FC = () => {
             <div className="mt-12 border-t border-line">
               <div className="flex items-center justify-between gap-3 border-b border-line py-5">
                 <div className="min-w-0">
-                  <p className="eyebrow">Email</p>
+                  <p className="eyebrow">Write to me</p>
                   <a
                     href={`mailto:${personalData.email}`}
-                    className="mt-1 block truncate font-display text-lg text-fg transition-colors hover:text-signal sm:text-xl"
+                    className="mt-2 block truncate font-display text-xl font-bold tracking-[-0.02em] text-fg underline decoration-line-strong decoration-2 underline-offset-[10px] transition-colors hover:text-signal hover:decoration-signal sm:text-3xl"
                   >
                     {personalData.email}
                   </a>

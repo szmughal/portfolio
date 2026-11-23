@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { spaceGrotesk, inter, jetbrainsMono } from './fonts';
+import { interTight, instrumentSerif, inter, jetbrainsMono } from './fonts';
 import './globals.css';
 
 const siteUrl = 'https://saadzafar.vercel.app';
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0A0B0D',
+  themeColor: '#080808',
   colorScheme: 'dark',
 };
 
@@ -126,7 +126,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${interTight.variable} ${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script

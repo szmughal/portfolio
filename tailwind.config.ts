@@ -2,7 +2,7 @@ import type { Config } from 'tailwindcss';
 import formsPlugin from '@tailwindcss/forms';
 
 /**
- * "Operator" design system — dark editorial.
+ * "Signal" design system — dark editorial with serif accents.
  * Source of truth: design-system/saad-zafar/pages/redesign.md
  */
 const config: Config = {
@@ -16,7 +16,7 @@ const config: Config = {
     extend: {
       colors: {
         // Surfaces
-        night: '#0A0B0D',
+        night: '#080808',
         panel: '#111318',
         raised: '#171A20',
         line: '#24272E',
@@ -29,7 +29,7 @@ const config: Config = {
         signal: {
           DEFAULT: '#C2F26B',
           hover: '#D4F78F',
-          ink: '#0A0B0D',
+          ink: '#080808',
           dim: 'rgba(194, 242, 107, 0.12)',
         },
         danger: {
@@ -38,7 +38,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ['var(--font-space-grotesk)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-inter-tight)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-instrument-serif)', 'Georgia', 'serif'],
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-jetbrains-mono)', 'ui-monospace', 'monospace'],
       },

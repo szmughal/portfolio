@@ -2,99 +2,109 @@ import React from 'react';
 import Image from 'next/image';
 import { Check } from 'lucide-react';
 import { caseStudyData } from '@/data/caseStudy';
-import { Section } from '@/components/ui/Section';
+import { Eyebrow } from '@/components/ui/Section';
 
 export const CaseStudySection: React.FC = () => {
   const { showcase, phases } = caseStudyData;
 
   return (
-    <Section
-      id="case-study"
-      index="03"
-      label="Case study"
-      className="bg-panel"
-      title={
-        <>
-          Statement Ops: <span className="text-fg-subtle">45 minutes of bookkeeping, down to six.</span>
-        </>
-      }
-      intro={caseStudyData.subtitle}
-    >
-      {/* Before / after */}
-      <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3" data-reveal>
-        <div className="bg-panel p-6 sm:p-8">
-          <p className="eyebrow">Before — manual entry</p>
-          <p className="mt-4 font-display text-5xl font-medium tracking-[-0.04em] text-fg-muted line-through decoration-danger/70 decoration-2 sm:text-6xl">
-            45<span className="text-2xl"> min</span>
-          </p>
-          <div className="mt-6 h-1.5 w-full rounded-full bg-fg-subtle/40" aria-hidden="true" />
-        </div>
-        <div className="bg-panel p-6 sm:p-8">
-          <p className="eyebrow">After — Statement Ops</p>
-          <p className="mt-4 font-display text-5xl font-medium tracking-[-0.04em] text-fg sm:text-6xl">
-            6.2<span className="text-2xl"> min</span>
-          </p>
-          <div className="mt-6 h-1.5 w-full rounded-full bg-line" aria-hidden="true">
-            <div className="h-full w-[14%] rounded-full bg-signal" />
-          </div>
-        </div>
-        <div className="flex flex-col justify-between bg-signal p-6 text-signal-ink sm:p-8">
-          <p className="font-mono text-eyebrow uppercase">Per batch</p>
-          <p className="mt-4 font-display text-6xl font-semibold tracking-[-0.05em] sm:text-7xl">
-            −85%
-          </p>
-          <p className="mt-2 text-sm font-medium">time spent on data entry</p>
-        </div>
+    <section id="case-study" aria-labelledby="case-study-heading" className="relative overflow-hidden border-y border-line bg-[#0b0c0e]">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute left-1/2 top-32 h-[700px] w-[700px] -translate-x-1/2 rounded-full border border-white/[0.04]" />
+        <div className="absolute left-1/2 top-48 h-[420px] w-[420px] -translate-x-1/2 rounded-full border border-white/[0.05]" />
       </div>
 
-      {/* Pipeline */}
-      <ol className="mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
-        {phases.map((phase, i) => (
-          <li key={phase.phase} className="border-t border-line pt-6" data-reveal>
-            <p className="font-mono text-sm text-signal">
-              {String(i + 1).padStart(2, '0')}{' '}
-              <span className="text-fg-subtle">/ {phase.phase.split('// ')[1]?.toLowerCase()}</span>
+      <div className="shell relative py-24 sm:py-32">
+        <div className="flex flex-col items-center text-center" data-reveal>
+          <Eyebrow index="04" label="Case study / built in-house" />
+          <p
+            aria-hidden="true"
+            className="metal-text mt-10 select-none font-display text-[18vw] font-black uppercase leading-[0.85] tracking-[-0.06em] lg:text-[12.5rem]"
+          >
+            Automate<span className="text-signal [-webkit-text-fill-color:#C2F26B]">.</span>
+          </p>
+          <h2 id="case-study-heading" className="mt-6 max-w-2xl font-display text-2xl font-bold tracking-[-0.02em] text-fg sm:text-3xl">
+            Statement Ops — <span className="accent text-fg-muted">45 minutes of bookkeeping, down to six.</span>
+          </h2>
+        </div>
+
+        {/* Featured split */}
+        <div className="mt-20 grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-5" data-reveal>
+            <div className="h-px w-full bg-gradient-to-r from-signal/70 to-transparent" aria-hidden="true" />
+            <p className="mt-6 font-mono text-[12px] uppercase tracking-[0.1em] text-fg-subtle">
+              <span className="text-signal">01.</span> Key achievement · Enter and Post LLC
             </p>
-            <h3 className="mt-4 font-display text-xl font-medium tracking-[-0.015em] text-fg">{phase.title}</h3>
-            <p className="mt-3 text-[15px] leading-relaxed text-fg-muted">{phase.description}</p>
-            <p className="mt-5 font-mono text-[12px] text-fg-subtle">{phase.metrics}</p>
-          </li>
-        ))}
-      </ol>
-
-      {/* Product shot */}
-      <div className="mt-20 grid items-center gap-10 lg:grid-cols-12" data-reveal>
-        <figure className="overflow-hidden rounded-2xl border border-line-strong bg-night lg:col-span-8">
-          <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-            <span className="h-2.5 w-2.5 rounded-full bg-line-strong" aria-hidden="true" />
-            <span className="h-2.5 w-2.5 rounded-full bg-line-strong" aria-hidden="true" />
-            <span className="h-2.5 w-2.5 rounded-full bg-line-strong" aria-hidden="true" />
-            <span className="ml-3 truncate font-mono text-[12px] text-fg-subtle">{showcase.documentLabel}</span>
+            <h3 className="mt-5 font-display text-4xl font-black uppercase tracking-[-0.03em] text-fg sm:text-5xl">Statement Ops</h3>
+            <p className="mt-2 font-mono text-[12px] uppercase tracking-[0.1em] text-fg-muted">Financial extraction engine</p>
+            <p className="mt-6 text-base leading-relaxed text-fg-muted">{caseStudyData.subtitle}</p>
+            <ul className="mt-6 space-y-3">
+              {showcase.highlights.map((h) => (
+                <li key={h} className="flex gap-3 text-[15px] leading-relaxed text-fg">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-signal" aria-hidden="true" />
+                  {h}
+                </li>
+              ))}
+            </ul>
           </div>
-          <Image
-            src={showcase.imageUrl}
-            alt={showcase.imageAlt}
-            width={1024}
-            height={726}
-            sizes="(min-width: 1024px) 800px, 100vw"
-            className="block h-auto w-full"
-          />
-        </figure>
-        <div className="lg:col-span-4">
-          <p className="eyebrow">What it does</p>
-          <ul className="mt-5 space-y-4">
-            {showcase.highlights.map((h) => (
-              <li key={h} className="flex gap-3 text-[15px] leading-relaxed text-fg">
-                <Check className="mt-1 h-4 w-4 shrink-0 text-signal" aria-hidden="true" />
-                {h}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 font-mono text-[12px] text-fg-subtle">
-            In production at Enter and Post LLC · Python · OCR
-          </p>
+
+          <div className="lg:col-span-7" data-reveal>
+            <figure className="overflow-hidden rounded-2xl border border-line-strong bg-night shadow-[0_40px_120px_-40px_rgba(194,242,107,0.25)]">
+              <div className="flex items-center gap-2 border-b border-line px-4 py-3">
+                <span className="h-2.5 w-2.5 rounded-full bg-line-strong" aria-hidden="true" />
+                <span className="h-2.5 w-2.5 rounded-full bg-line-strong" aria-hidden="true" />
+                <span className="h-2.5 w-2.5 rounded-full bg-line-strong" aria-hidden="true" />
+                <span className="ml-3 truncate font-mono text-[12px] text-fg-subtle">{showcase.documentLabel}</span>
+              </div>
+              <Image
+                src={showcase.imageUrl}
+                alt={showcase.imageAlt}
+                width={1024}
+                height={726}
+                sizes="(min-width: 1024px) 720px, 100vw"
+                className="block h-auto w-full"
+              />
+            </figure>
+          </div>
         </div>
+
+        {/* Numbers */}
+        <dl className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-3" data-reveal>
+          <div className="bg-[#0b0c0e] p-7 sm:p-9">
+            <dt className="eyebrow">Before · manual entry</dt>
+            <dd className="mt-4 font-display text-6xl font-black tracking-[-0.05em] text-fg-subtle line-through decoration-danger/70 decoration-[3px]">
+              45<span className="text-2xl font-bold"> min</span>
+            </dd>
+          </div>
+          <div className="bg-[#0b0c0e] p-7 sm:p-9">
+            <dt className="eyebrow">After · Statement Ops</dt>
+            <dd className="mt-4 font-display text-6xl font-black tracking-[-0.05em] text-fg">
+              6.2<span className="text-2xl font-bold"> min</span>
+            </dd>
+          </div>
+          <div className="bg-signal p-7 text-signal-ink sm:p-9">
+            <dt className="font-mono text-eyebrow uppercase">Time saved per batch</dt>
+            <dd className="mt-4 font-display text-6xl font-black tracking-[-0.05em] sm:text-7xl">−85%</dd>
+          </div>
+        </dl>
+
+        {/* Pipeline */}
+        <ol className="mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
+          {phases.map((phase, i) => (
+            <li key={phase.phase} className="border-t border-line pt-6" data-reveal>
+              <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-fg-subtle">
+                <span className="text-signal">0{i + 1} /</span> {phase.phase.split('// ')[1]}
+              </p>
+              <h3 className="mt-4 font-display text-2xl font-bold tracking-[-0.02em] text-fg">
+                {['Ingest', 'Reconcile', 'Export'][i]}
+                <span className="accent text-fg-muted"> — {phase.title.toLowerCase()}</span>
+              </h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-fg-muted">{phase.description}</p>
+              <p className="mt-5 font-mono text-[12px] text-fg-subtle">{phase.metrics}</p>
+            </li>
+          ))}
+        </ol>
       </div>
-    </Section>
+    </section>
   );
 };

@@ -1,97 +1,121 @@
 import React from 'react';
-import { ArrowRight, ArrowDownRight } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowRight, ArrowDown } from 'lucide-react';
 import { personalData } from '@/data/personal';
-import { metricsData } from '@/data/metrics';
-import { HeroVideoShowcase } from './HeroVideoShowcase';
+import { IntroVideoButton } from './IntroVideoButton';
+
+const TICKER = [
+  'Cisco Networks',
+  'Odoo ERP',
+  'Python OCR',
+  'Active Directory',
+  'Google Workspace',
+  'Symantec EPP',
+  'PostgreSQL',
+  'Metabase BI',
+  'QuickBooks Automation',
+  'Technical SEO',
+  'AEO / GEO',
+  'Hybrid Backups',
+];
 
 export const HeroSection: React.FC = () => {
   return (
     <section id="hero" aria-labelledby="hero-heading" className="relative overflow-hidden">
-      <div aria-hidden="true" className="page-glow pointer-events-none absolute inset-0" />
-      <div aria-hidden="true" className="hairline-grid pointer-events-none absolute inset-0" />
+      {/* Concentric rings + glow */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute left-1/2 top-[46%] h-[1100px] w-[1100px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.04]" />
+        <div className="absolute left-1/2 top-[46%] h-[760px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.05]" />
+        <div className="absolute left-1/2 top-[46%] h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.06]" />
+        <div className="absolute left-1/2 top-[40%] h-[520px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal/[0.06] blur-[120px]" />
+        <span className="absolute left-[14%] top-[30%] h-2.5 w-2.5 rounded-full bg-signal" />
+        <span className="absolute right-[18%] top-[22%] h-1.5 w-1.5 rounded-full bg-fg-subtle" />
+      </div>
 
-      <div className="shell relative pb-16 pt-28 sm:pb-20 sm:pt-36 lg:pt-40">
-        {/* Meta row */}
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-b border-line pb-5" data-reveal>
-          <p className="eyebrow inline-flex items-center gap-2.5 text-fg-muted">
-            <span className="status-dot h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
-            Open to enterprise IT leadership &amp; advisory
+      <div className="relative flex min-h-[100svh] flex-col">
+        {/* Name + portrait stage */}
+        <div className="relative flex flex-1 items-end justify-center pt-28">
+          <h1 id="hero-heading" className="sr-only">
+            Saad Zafar — IT Manager, enterprise infrastructure and automation
+          </h1>
+          <p
+            aria-hidden="true"
+            data-hero-name
+            className="metal-text pointer-events-none absolute inset-x-0 top-[38%] -translate-y-1/2 select-none whitespace-nowrap text-center font-display text-[15.5vw] font-black leading-none tracking-[-0.065em] sm:top-[42%]"
+          >
+            SAAD ZAFAR
           </p>
-          <p className="eyebrow">{personalData.coordinates}</p>
-        </div>
-
-        <div className="mt-12 grid items-end gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-8" data-reveal>
-            <p className="mb-6 font-mono text-sm text-fg-muted">
-              Saad Zafar <span className="text-fg-subtle">/</span> IT Manager
-            </p>
-            <h1
-              id="hero-heading"
-              className="font-display text-[2.75rem] font-medium leading-[0.98] tracking-[-0.045em] text-fg sm:text-7xl lg:text-[5.5rem] xl:text-[6.25rem]"
-            >
-              Infrastructure that stays&nbsp;up.{' '}
-              <span className="text-fg-subtle">Automation that pays&nbsp;back.</span>
-            </h1>
-            <p className="mt-8 max-w-2xl text-base leading-relaxed text-fg-muted sm:text-lg">
-              8+ years running enterprise networks, ERP and cloud operations across tier-1 banking and
-              manufacturing — and building the in-house tools that take manual work off the table, like an
-              OCR pipeline that cut accounting entry time by 85%.
-            </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <a href="#contact" className="btn-primary">
-                Start a conversation
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a href="#case-study" className="btn-ghost">
-                Read the case study
-                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-4" data-reveal>
-            <HeroVideoShowcase />
+          <div
+            data-hero-portrait
+            className="relative z-10 w-[min(86vw,440px)] sm:w-[min(52vw,500px)] [mask-image:linear-gradient(to_bottom,black_70%,transparent_100%)]"
+          >
+            <Image
+              src="/saad-zafar-cutout.webp"
+              alt={personalData.portraitAlt}
+              width={935}
+              height={1024}
+              priority
+              sizes="(min-width: 640px) 500px, 86vw"
+              className="h-auto w-full"
+            />
           </div>
         </div>
 
-        {/* Metrics strip */}
-        <dl id="metrics" className="mt-20 grid grid-cols-2 border-t border-line lg:mt-24 lg:grid-cols-4">
-          {metricsData.map((m, i) => (
-            <div
-              key={m.id}
-              data-reveal
-              className={[
-                'flex flex-col gap-3 py-8 pr-4 sm:py-10',
-                i % 2 === 1 ? 'border-l border-line pl-5 sm:pl-8' : '',
-                i >= 2 ? 'border-t border-line lg:border-t-0' : '',
-                i === 2 ? 'lg:border-l lg:pl-8' : '',
-              ].join(' ')}
-            >
-              <dt className="order-2 text-sm leading-snug text-fg-muted">
-                <span className="block font-medium text-fg">{m.label}</span>
-                <span className="mt-1 hidden sm:block">{m.description}</span>
-              </dt>
-              <dd className="order-1 font-display text-5xl font-medium tracking-[-0.04em] text-fg sm:text-6xl">
-                <span className="counter-metric tabular-nums" data-target={m.targetNumber} data-suffix={m.suffix}>
-                  {m.value}
-                </span>
-              </dd>
+        {/* Bottom bar */}
+        <div className="shell relative z-20 -mt-16 pb-10 sm:-mt-24">
+          <div className="grid items-end gap-8 md:grid-cols-2">
+            <div data-reveal>
+              <p className="font-display text-3xl font-bold tracking-[-0.03em] text-fg sm:text-[2.5rem]">
+                IT <span className="accent text-[1.1em] text-fg-muted">Manager</span>
+              </p>
+              <p className="mt-3 max-w-md text-[15px] leading-relaxed text-fg-muted sm:text-base">
+                Enterprise infrastructure, ERP and automation — 8+ years keeping banking and manufacturing
+                operations online.
+              </p>
             </div>
+            <div className="flex flex-col items-start gap-4 md:items-end" data-reveal>
+              <p className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.08em] text-fg-muted">
+                <span className="status-dot h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
+                Available for IT leadership roles
+              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <IntroVideoButton />
+                <a href="#work" className="btn-primary">
+                  Explore work
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <a href="#contact" className="btn-ghost">
+                  Let&apos;s talk
+                </a>
+              </div>
+            </div>
+          </div>
+          <div className="mt-10 flex items-center justify-between border-t border-line pt-5 font-mono text-[12px] uppercase tracking-[0.08em] text-fg-subtle">
+            <span>{personalData.coordinates}</span>
+            <a href="#about" className="inline-flex items-center gap-2 transition-colors hover:text-fg">
+              Scroll to explore
+              <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Ticker */}
+      <div className="marquee relative overflow-hidden border-y border-line bg-panel py-5" aria-label="Core technologies">
+        <div className="marquee-track flex w-max gap-10 whitespace-nowrap">
+          {[...TICKER, ...TICKER].map((t, i) => (
+            <span
+              key={i}
+              aria-hidden={i >= TICKER.length ? 'true' : undefined}
+              className="flex items-center gap-10 font-display text-2xl font-bold tracking-[-0.02em] text-fg sm:text-3xl"
+            >
+              {i % 3 === 1 ? <span className="accent text-fg-muted">{t}</span> : t}
+              <span className="h-2 w-2 rounded-full bg-signal" aria-hidden="true" />
+            </span>
           ))}
-        </dl>
-
-        {/* Trusted strip */}
-        <div className="flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:gap-10" data-reveal>
-          <p className="eyebrow shrink-0">Trusted in production at</p>
-          <ul className="flex flex-wrap gap-x-8 gap-y-2">
-            {personalData.trustedOrgs.map((org) => (
-              <li key={org} className="font-display text-lg tracking-tight text-fg-muted">
-                {org}
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>
   );
 };
+

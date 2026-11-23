@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --color-night: #0a0b0d;
+  --color-night: #080808;
   --color-panel: #111318;
   --color-raised: #171a20;
   --color-line: #24272e;
@@ -96,6 +96,78 @@
     linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 72px 72px;
   mask-image: radial-gradient(ellipse at 70% 0%, black 20%, transparent 70%);
+}
+
+/* Brushed-metal display text (hero name, section words) */
+.metal-text {
+  background: linear-gradient(180deg, #ffffff 0%, #d9dbe0 38%, #8c9099 72%, #4a4e57 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Serif italic accent word inside display headings */
+.accent {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Infinite marquee */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Rotating "say hello" badge */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+
+/* ID badge flip */
+.flip-scene {
+  perspective: 1400px;
+}
+.flip-card {
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1.4deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+.sway {
+  transform-origin: 50% 0;
+  animation: sway 6s ease-in-out infinite;
 }
 
 /* Reveal initial state is applied by JS only (no-JS & reduced-motion stay visible) */

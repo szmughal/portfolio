@@ -1,48 +1,54 @@
-# Page Override — "Operator" redesign (home page)
+# Page Override — "Signal" redesign (home page)
 
-> Overrides `../MASTER.md` for the home page. MASTER is left as the previous light "Swiss" system for reference.
-> Implemented in `tailwind.config.ts` + `src/app/globals.css`.
+> Overrides `../MASTER.md` for the home page. MASTER is left as the earlier light "Swiss" system for reference.
+> Implemented in `tailwind.config.ts`, `src/app/globals.css` and `src/app/fonts.ts`.
 
 ## Direction
-Dark editorial. Near-black canvas, one lime signal accent used sparingly, oversized Space Grotesk headlines,
-numbered sections separated by hairline rules instead of floating cards. Pattern: scroll storytelling —
-hook → proof (metrics) → profile → capabilities → case study → work → experience → credentials → CTA.
+Dark editorial portfolio built from two references:
+- **Dark/lime reference:** near-black canvas, lime signal accent, giant brushed-metal display words, a cut-out
+  portrait standing in front of the name, numbered "what I can do" rows, and featured case-study split.
+- **Light/editorial reference:** heavy grotesk + italic serif accent words, ID-badge profile card, a "periodic
+  table" of the stack, hover-to-expand project panels, a timeline with giant years, a horizontal "proud
+  moments" strip, a rotating "say hello" badge and a two-tone contact headline.
 
-## Color tokens (contrast measured on `night` / `panel`)
+Section order: hero → about (badge) → what I can do → stack table → case study → work → experience →
+proud moments (metrics + credentials) → contact → footer.
 
-| Token | Hex | Use | Contrast |
+## Color tokens
+
+| Token | Hex | Use | Contrast on `night` |
 |---|---|---|---|
-| `night` | `#0A0B0D` | Page background | — |
-| `panel` | `#111318` | Alternate section, form card | — |
-| `raised` | `#171A20` | Decorative footer wordmark | — |
+| `night` | `#080808` | Page background | — |
+| `panel` | `#111318` | Cards, panels | — |
+| `raised` | `#171A20` | Icon tiles | — |
 | `line` / `line-strong` | `#24272E` / `#343842` | Hairlines, borders | — |
-| `fg` | `#EDEEF0` | Headings, primary text | 16.9 / 16.0 |
-| `fg-muted` | `#A3A6AE` | Body copy | 8.1 / 7.6 |
-| `fg-subtle` | `#80848E` | Labels, meta, de-emphasised heading half | 5.3 / 5.0 |
-| `signal` | `#C2F26B` | Primary CTA, index numbers, status | 15.2 (ink on signal 15.2) |
-| `danger` | `#FF7A6B` | Form errors | 7.7 / 7.3 |
+| `fg` | `#EDEEF0` | Headings, primary text | 17.0 |
+| `fg-muted` | `#A3A6AE` | Body copy | 8.2 |
+| `fg-subtle` | `#80848E` | Labels, meta | 5.35 |
+| `signal` | `#C2F26B` | CTAs, active nav, index numbers, accents | 15.3 |
+| `danger` | `#FF7A6B` | Form errors | 7.8 |
+
+Stack-table tile ramp (light → dark), each with its text colour, all ≥ 5.7:1:
+`#ECEDEF` `#CDD0D5` `#A9ADB5` `#858A94` (dark text) · `#4E535C` `#30343B` `#1C1F24` (light text).
+
+`.metal-text` — vertical gradient `#FFFFFF → #D9DBE0 → #8C9099 → #4A4E57` clipped to text. Decorative only
+(always `aria-hidden` or backed by a real heading).
 
 ## Typography
-- Display: Space Grotesk 500, tracking −0.035em to −0.045em, leading ~1.0. Hero up to 100px, section H2 60px.
-- Body: Inter 400, 16–18px, leading 1.6.
-- Meta / eyebrows: JetBrains Mono 12px uppercase, +0.08em.
-- Two-tone headlines: statement in `fg`, qualifier in `fg-subtle`.
-
-## Layout
-- `.shell`: max 1280px, 20/32/40px gutters.
-- Section header: 3-col label (`NN — Label`) + 9-col heading on a 12-col grid; content full width below.
-- Section padding 80 / 112 / 128px.
+- Display: **Inter Tight** 700–900, tracking −0.045em to −0.07em, leading 0.85–1.0.
+- Accent: **Instrument Serif** italic (`.accent`) for one or two words per heading.
+- Body: Inter 400–600, 15–20px, leading ~1.6.
+- Meta: JetBrains Mono 11–12px uppercase, +0.08–0.1em.
 
 ## Components
-- `.btn-primary` (signal pill), `.btn-ghost` (outlined pill) — min 48px tall.
-- `.chip` — mono tag pill.
-- `.field` — 48px input, focus border `signal`.
-- Global `:focus-visible` — 2px signal outline, 3px offset.
+- Header: floating pill nav, active item lime; scroll-progress hairline at the very top.
+- Hero: metallic "SAAD ZAFAR" at 15.5vw behind `public/saad-zafar-cutout.webp` (background removed locally
+  with OpenCV GrabCut from the headshot), role line with serif accent, intro-video dialog, CTA pills, tech marquee.
+- `Section` shell: rule-line eyebrow (`NN —— Label`) + heading + content.
+- Buttons `.btn-primary` / `.btn-ghost`, `.chip`, `.field` — 44–48px targets.
 
-## Motion
-- `[data-reveal]` fade-up 24px / 0.8s `power3.out`, once, only under `prefers-reduced-motion: no-preference`.
-- Metric count-up on enter. No scroll-scrub, no 3D. Content is visible without JS.
-- Hover transitions 200ms colour-only; project images scale 1.03 inside a clipped frame (no layout shift).
-
-## Anti-patterns
-- No purple/pink gradients, no glassmorphism cards, no emoji icons, no more than one accent colour.
+## Motion (all skipped under `prefers-reduced-motion`)
+- `[data-reveal]` fade-up 28px / 0.9s; trigger positions refreshed when fonts/images change page height.
+- Hero name entrance + scroll parallax; timeline rail fills on scroll (scrub).
+- Proud-moments strip pinned and scrubbed horizontally on ≥1024px; native snap-scroll below that.
+- CSS: marquee, rotating badge, badge sway, badge flip (hover, or the "Flip the badge" button).

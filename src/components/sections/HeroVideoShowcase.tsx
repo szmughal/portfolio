@@ -11,7 +11,7 @@ function formatTime(seconds: number): string {
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
-export function HeroVideoShowcase() {
+export function HeroVideoShowcase({ autoPlay = true }: { autoPlay?: boolean } = {}) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -19,7 +19,7 @@ export function HeroVideoShowcase() {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || !autoPlay) return;
 
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (mediaQuery.matches) {
@@ -43,7 +43,7 @@ export function HeroVideoShowcase() {
     };
     mediaQuery.addEventListener('change', handleMotionChange);
     return () => mediaQuery.removeEventListener('change', handleMotionChange);
-  }, []);
+  }, [autoPlay]);
 
   const togglePlay = () => {
     const video = videoRef.current;
