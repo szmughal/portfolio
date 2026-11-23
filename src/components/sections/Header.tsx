@@ -1,22 +1,20 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { navItems } from '@/data/navigation';
-import { Button } from '@/components/ui/Button';
-import { NavPill } from '@/components/ui/NavPill';
-import { Menu, X } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 export const Header: React.FC = () => {
   const [activeId, setActiveId] = useState<string>('hero');
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  // Scroll-spy using IntersectionObserver for section navigation highlighting
+  // Scroll-spy
   useEffect(() => {
-    const sectionIds = navItems.map((item) => item.href.replace('#', ''));
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
+    const elements = navItems
+      .map((item) => document.getElementById(item.href.slice(1)))
       .filter((el): el is HTMLElement => el !== null);
-
     if (elements.length === 0) return;
 
     const observer = new IntersectionObserver(
@@ -24,144 +22,113 @@ export const Header: React.FC = () => {
         const visible = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          setActiveId(visible[0].target.id);
-        }
+        if (visible[0]) setActiveId(visible[0].target.id);
       },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.1, 0.4],
-      }
+      { rootMargin: '-30% 0px -60% 0px', threshold: [0, 0.25] }
     );
-
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
-  // Close mobile drawer on Escape
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && mobileMenuOpen) {
-        setMobileMenuOpen(false);
-      }
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Escape closes the mobile menu; lock body scroll while it is open
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [mobileMenuOpen]);
+  }, [open]);
+
+  const links = navItems.filter((item) => item.href !== '#hero' && item.href !== '#contact');
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-xs">
-      <div className="h-16 sm:h-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-        
-        {/* Left Brand Identity & Availability */}
-        <div className="flex items-center gap-3">
-          <a
-            href="#hero"
-            className="group flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg transition-colors hover:bg-slate-100/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1]"
+    <header
+      className={cn(
+        'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
+        scrolled || open ? 'border-b border-line bg-night/85 backdrop-blur-xl' : 'border-b border-transparent'
+      )}
+    >
+      <div className="shell flex h-16 items-center justify-between gap-6">
+        <a href="#hero" className="group flex items-center gap-3 rounded-md" aria-label="Saad Zafar — back to top">
+          <span
+            aria-hidden="true"
+            className="grid h-8 w-8 place-items-center rounded-md bg-fg font-display text-[13px] font-bold tracking-tight text-night transition-colors group-hover:bg-signal"
           >
-            <span className="w-2.5 h-2.5 rounded-full bg-[#0369A1]" aria-hidden="true" />
-            <span className="font-headline text-sm sm:text-base tracking-tight text-[#0F172A] uppercase font-bold group-hover:text-[#0369A1] transition-colors">
-              SZ <span className="text-slate-400">//</span> ARCHITECT
-            </span>
-          </a>
+            SZ
+          </span>
+          <span className="hidden font-display text-[15px] font-medium tracking-tight text-fg sm:inline">Saad Zafar</span>
+        </a>
 
-          <div className="hidden xl:flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECFDF5] border border-[#A7F3D0]">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#059669] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#059669]" />
-            </span>
-            <span className="font-mono text-[11px] uppercase text-[#047857] font-semibold tracking-wider">
-              Available
-            </span>
-          </div>
-        </div>
-
-        {/* Desktop Navigation */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
-          {navItems.map((item) => {
-            const targetId = item.href.replace('#', '');
-            return (
-              <NavPill
-                key={item.pathId}
-                label={item.label}
-                href={item.href}
-                isActive={activeId === targetId}
-              />
-            );
-          })}
-        </nav>
-
-        {/* Right Actions + Accessible Mobile Menu Toggle */}
-        <div className="flex items-center gap-2">
-          <Button
-            href="#contact"
-            variant="primary"
-            size="sm"
-            className="hidden sm:inline-flex font-mono text-xs font-semibold min-h-[40px]"
-          >
-            Get in Touch
-          </Button>
-
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-nav-drawer"
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 bg-white text-[#0F172A] hover:bg-slate-50 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1] transition-colors"
-          >
-            {mobileMenuOpen ? (
-              <X className="w-5 h-5" aria-hidden="true" />
-            ) : (
-              <Menu className="w-5 h-5" aria-hidden="true" />
-            )}
-          </button>
-        </div>
-
-      </div>
-
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <nav
-          id="mobile-nav-drawer"
-          aria-label="Mobile navigation"
-          className="lg:hidden bg-white border-t border-slate-200 px-4 py-4 shadow-overlay"
-        >
-          <div className="max-w-7xl mx-auto flex flex-col gap-1">
-            {navItems.map((item) => {
-              const targetId = item.href.replace('#', '');
-              const isActive = activeId === targetId;
+        <nav aria-label="Primary" className="hidden lg:block">
+          <ul className="flex items-center gap-1">
+            {links.map((item) => {
+              const isActive = activeId === item.href.slice(1);
               return (
-                <a
-                  key={item.pathId}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`min-h-[44px] px-4 py-2.5 rounded-lg font-mono text-sm font-medium flex items-center justify-between transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1] ${
-                    isActive
-                      ? 'bg-[#0F172A] text-white'
-                      : 'text-[#334155] hover:bg-slate-100 hover:text-[#0F172A]'
-                  }`}
-                >
-                  <span>{item.label}</span>
-                  {isActive && (
-                    <span className="w-2 h-2 rounded-full bg-sky-400" aria-hidden="true" />
-                  )}
-                </a>
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    aria-current={isActive ? 'true' : undefined}
+                    className={cn(
+                      'relative inline-flex min-h-[40px] items-center rounded-full px-4 text-[14px] transition-colors duration-200',
+                      isActive ? 'bg-white/[0.06] text-fg' : 'text-fg-muted hover:text-fg'
+                    )}
+                  >
+                    {item.label}
+                  </a>
+                </li>
               );
             })}
-            <div className="pt-3 mt-2 border-t border-slate-100 sm:hidden">
-              <Button
-                href="#contact"
-                variant="primary"
-                size="md"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full font-mono text-xs font-semibold"
-              >
-                Get in Touch
-              </Button>
-            </div>
-          </div>
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <span className="hidden items-center gap-2 font-mono text-[12px] text-fg-muted xl:inline-flex">
+            <span className="status-dot h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
+            Available for roles
+          </span>
+          <a href="#contact" className="btn-primary hidden min-h-[40px] px-5 sm:inline-flex">
+            Contact
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            className="grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-line-strong text-fg transition-colors hover:border-fg-muted lg:hidden"
+          >
+            {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <nav id="mobile-menu" aria-label="Mobile" className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-night lg:hidden">
+          <ul className="shell flex flex-col py-6">
+            {navItems.map((item, i) => (
+              <li key={item.href} className="border-b border-line">
+                <a
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="flex min-h-[64px] items-center justify-between font-display text-2xl tracking-tight text-fg"
+                >
+                  {item.label}
+                  <span className="font-mono text-xs text-fg-subtle">{String(i).padStart(2, '0')}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
       )}
     </header>

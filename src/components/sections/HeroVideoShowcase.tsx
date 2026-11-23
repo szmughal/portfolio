@@ -68,27 +68,10 @@ export function HeroVideoShowcase() {
   const progressPct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
   return (
-    <div className="relative w-full max-w-[460px] rounded-2xl bg-[#0B1120] border border-slate-800 shadow-overlay overflow-hidden flex flex-col">
-      {/* Obsidian Header Bar */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800/90 bg-slate-950/70 font-mono text-xs">
-        <div className="flex items-center gap-2">
-          <span
-            className={`w-2 h-2 rounded-full ${isPlaying ? 'bg-emerald-400 motion-safe:animate-pulse' : 'bg-sky-400'}`}
-            aria-hidden="true"
-          />
-          <span className="text-slate-200 uppercase tracking-wider font-semibold">
-            INTRO // SAAD ZAFAR
-          </span>
-        </div>
-        <span className="text-emerald-400 font-semibold tabular-nums">
-          {formatTime(currentTime)} / {formatTime(duration)}
-        </span>
-      </div>
-
-      {/* 1:1 Intro Reel Video Viewport */}
+    <figure className="relative mx-auto w-full max-w-[420px] overflow-hidden rounded-2xl border border-line bg-panel lg:max-w-none">
       <div
         id="hero-video-container"
-        className="relative aspect-square w-full bg-[#0B1120] overflow-hidden group cursor-pointer"
+        className="relative aspect-square w-full cursor-pointer overflow-hidden bg-night"
         onClick={togglePlay}
       >
         <video
@@ -98,7 +81,7 @@ export function HeroVideoShowcase() {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
           onLoadedMetadata={(e) => {
@@ -106,42 +89,30 @@ export function HeroVideoShowcase() {
             if (Number.isFinite(d) && d > 0) setDuration(d);
           }}
           onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
-          aria-label="13.5-second personal introduction featuring Saad Zafar, banking-grade infrastructure uptime, Statement Ops OCR software, and 8 live web platforms"
-          className="w-full h-full object-cover block"
+          aria-label="13.5-second personal introduction featuring Saad Zafar, banking-grade infrastructure uptime, Statement Ops OCR software, and live web platforms"
+          className="block h-full w-full object-cover"
         />
-
-        {/* Paused Overlay Affordance (supports prefers-reduced-motion & manual pause) */}
         {!isPlaying && (
-          <div className="absolute inset-0 flex items-center justify-center bg-slate-950/35 transition-opacity">
-            <span className="w-14 h-14 rounded-full bg-slate-950/85 border border-sky-400/60 text-sky-400 flex items-center justify-center shadow-lg">
-              <Play className="w-6 h-6 ml-0.5" aria-hidden="true" />
+          <div className="absolute inset-0 grid place-items-center bg-night/40">
+            <span className="grid h-14 w-14 place-items-center rounded-full bg-signal text-signal-ink">
+              <Play className="ml-0.5 h-6 w-6" aria-hidden="true" />
             </span>
           </div>
         )}
       </div>
 
-      {/* Accessible Controls & Timeline Footer Bar */}
-      <div className="px-4 py-2.5 border-t border-slate-800/90 bg-slate-950/85 flex items-center gap-3">
+      <figcaption className="flex items-center gap-3 border-t border-line px-4 py-3">
         <button
           type="button"
           onClick={togglePlay}
-          aria-label={isPlaying ? 'Pause showreel video' : 'Play showreel video'}
-          className="w-7 h-7 rounded-md bg-slate-900 border border-slate-700 hover:border-sky-400 text-slate-200 hover:text-sky-400 flex items-center justify-center transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+          aria-label={isPlaying ? 'Pause intro video' : 'Play intro video'}
+          className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full border border-line-strong text-fg transition-colors hover:border-signal hover:text-signal"
         >
-          {isPlaying ? (
-            <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-          ) : (
-            <Play className="w-3.5 h-3.5 ml-0.5" aria-hidden="true" />
-          )}
+          {isPlaying ? <Pause className="h-3.5 w-3.5" aria-hidden="true" /> : <Play className="ml-0.5 h-3.5 w-3.5" aria-hidden="true" />}
         </button>
-
-        {/* Interactive Click & Keyboard Seek Progress Track */}
-        <div className="relative flex-1 h-4 flex items-center">
-          <div className="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-            <div
-              className="h-full bg-gradient-to-r from-sky-500 to-emerald-400 transition-[width] duration-75"
-              style={{ width: `${progressPct}%` }}
-            />
+        <div className="relative flex h-6 flex-1 items-center">
+          <div className="h-[3px] w-full overflow-hidden rounded-full bg-line">
+            <div className="h-full bg-signal" style={{ width: `${progressPct}%` }} />
           </div>
           <input
             type="range"
@@ -150,15 +121,14 @@ export function HeroVideoShowcase() {
             step={0.1}
             value={Math.min(currentTime, duration)}
             onChange={handleSeek}
-            aria-label="Seek showreel timeline"
-            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+            aria-label="Seek intro video"
+            className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
           />
         </div>
-
-        <span className="text-[11px] font-mono text-slate-400 hidden sm:inline shrink-0">
-          Intro • Statement Ops • 9 Sites
+        <span className="shrink-0 font-mono text-[12px] tabular-nums text-fg-subtle">
+          {formatTime(currentTime)} / {formatTime(duration)}
         </span>
-      </div>
-    </div>
+      </figcaption>
+    </figure>
   );
 }

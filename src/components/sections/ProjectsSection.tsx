@@ -1,98 +1,117 @@
 'use client';
 
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { projectsData, ProjectCategory } from '@/data/projects';
-import { BrowserFrame } from '@/components/ui/BrowserFrame';
-import { TiltCard } from '@/components/motion/TiltCard';
-import { Globe } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
+import { projectsData, type ProjectCategory } from '@/data/projects';
+import { Section } from '@/components/ui/Section';
+import { cn } from '@/lib/utils';
+
+const FILTERS: Array<{ id: ProjectCategory; label: string }> = [
+  { id: 'all', label: 'All' },
+  { id: 'website', label: 'Websites' },
+  { id: 'on-page', label: 'On-page SEO' },
+  { id: 'off-page', label: 'Off-page SEO' },
+  { id: 'social', label: 'Social content' },
+];
 
 export const ProjectsSection: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState<ProjectCategory>('all');
+  const [filter, setFilter] = useState<ProjectCategory>('all');
 
-  const filteredProjects = projectsData.filter((project) => {
-    if (activeCategory === 'all') return true;
-    return project.categories.includes(activeCategory);
-  });
+  const counts = useMemo(() => {
+    const c: Record<string, number> = { all: projectsData.length };
+    projectsData.forEach((p) => p.categories.forEach((cat) => (c[cat] = (c[cat] ?? 0) + 1)));
+    return c;
+  }, []);
 
-  const categories: Array<{ id: ProjectCategory; label: string }> = [
-    { id: 'all', label: `All (${projectsData.length})` },
-    { id: 'website', label: 'Website' },
-    { id: 'on-page', label: 'On-Page SEO' },
-    { id: 'off-page', label: 'Off-Page SEO' },
-    { id: 'social', label: 'Social Media' },
-  ];
+  const visible = filter === 'all' ? projectsData : projectsData.filter((p) => p.categories.includes(filter));
 
   return (
-    <section className="flex flex-col gap-8 sm:gap-10" id="work" aria-labelledby="work-heading">
-      {/* Section Header & Accessible Filter Bar */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div>
-          <div className="flex items-center gap-2 mb-2">
-            <Globe className="w-4 h-4 text-[#0369A1]" aria-hidden="true" />
-            <span className="font-mono text-[11px] uppercase text-[#0369A1] tracking-widest font-bold">
-              DEPLOYMENT PORTFOLIO
-            </span>
-          </div>
-          <h2
-            id="work-heading"
-            className="font-headline text-2xl sm:text-3xl lg:text-[36px] text-[#0F172A] font-bold tracking-tight"
-          >
-            Production Web Architecture
-          </h2>
-        </div>
-
-        {/* Interactive Filter Buttons */}
-        <div
-          className="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200 shadow-xs self-start md:self-auto"
-          role="group"
-          aria-label="Filter projects by discipline"
-        >
-          {categories.map((cat) => {
-            const isSelected = activeCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`min-h-[38px] px-3.5 py-1.5 rounded-lg font-mono text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1] ${
-                  isSelected
-                    ? 'bg-[#0F172A] text-white shadow-xs'
-                    : 'text-[#475569] hover:text-[#0F172A] hover:bg-slate-100'
-                }`}
-              >
-                {cat.label}
-              </button>
-            );
-          })}
-        </div>
+    <Section
+      id="work"
+      index="04"
+      label="Selected work"
+      title={
+        <>
+          {projectsData.length} live sites, <span className="text-fg-subtle">shipped and ranked.</span>
+        </>
+      }
+      intro="Production websites built, deployed and maintained end-to-end — DNS, SSL, CDN, on-page and off-page SEO, and AEO/GEO."
+    >
+      <div role="group" aria-label="Filter projects" className="-mx-5 mb-10 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+        {FILTERS.map((f) => {
+          const active = filter === f.id;
+          return (
+            <button
+              key={f.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setFilter(f.id)}
+              className={cn(
+                'inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm transition-colors duration-200',
+                active
+                  ? 'border-fg bg-fg text-night'
+                  : 'border-line-strong text-fg-muted hover:border-fg-muted hover:text-fg'
+              )}
+            >
+              {f.label}
+              <span className={cn('font-mono text-[11px]', active ? 'text-night/60' : 'text-fg-subtle')}>
+                {counts[f.id] ?? 0}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Screen-reader announcement for filter updates */}
       <p className="sr-only" aria-live="polite">
-        Showing {filteredProjects.length} projects
+        Showing {visible.length} projects
       </p>
 
-      {/* 6 Browser Frame Project Cards with 3D Spring Tilt */}
-      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-        {filteredProjects.map((project) => (
-          <motion.div key={project.id} layout className="h-full">
-            <TiltCard maxTilt={4} className="h-full">
-              <BrowserFrame
-                urlDomain={project.domain}
-                externalHref={project.url}
-                title={project.name}
-                description={project.description}
-                tags={project.tags}
-                imageSrc={project.imageUrl}
-                imageAlt={project.imageAlt}
-                accentColor={project.accentColor}
-              />
-            </TiltCard>
-          </motion.div>
+      <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2">
+        {visible.map((project) => (
+          <li key={project.id}>
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block rounded-2xl focus-visible:outline-offset-8"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-panel">
+                <Image
+                  src={project.imageUrl}
+                  alt={project.imageAlt}
+                  fill
+                  sizes="(min-width: 768px) 600px, 100vw"
+                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="mt-5 flex items-start justify-between gap-4">
+                <div className="min-w-0">
+                  <h3 className="font-display text-xl font-medium tracking-[-0.015em] text-fg sm:text-2xl">
+                    {project.name}
+                  </h3>
+                  <p className="mt-1 truncate font-mono text-[13px] text-fg-subtle">{project.domain}</p>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line-strong text-fg transition-colors duration-200 group-hover:border-signal group-hover:bg-signal group-hover:text-signal-ink"
+                >
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </div>
+              <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-fg-muted">{project.description}</p>
+              <ul className="mt-4 flex flex-wrap gap-2" aria-label="Services">
+                {project.tags.map((t) => (
+                  <li key={t} className="chip">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </li>
         ))}
-      </motion.div>
-    </section>
+      </ul>
+    </Section>
   );
 };

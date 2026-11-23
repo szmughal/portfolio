@@ -1,29 +1,34 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
-import { useForm, FieldErrors } from 'react-hook-form';
+import React, { useRef, useState } from 'react';
+import { useForm, type FieldErrors } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { contactSchema, ContactFormData } from '@/lib/validations/contact';
+import { ArrowRight, ArrowUpRight, Check, Copy, AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
+import { contactSchema, type ContactFormData } from '@/lib/validations/contact';
 import { personalData } from '@/data/personal';
-import { GlassCard } from '@/components/ui/GlassCard';
-import {
-  Send,
-  Mail,
-  Linkedin,
-  Phone,
-  MapPin,
-  Terminal,
-  CheckCircle2,
-  AlertCircle,
-  Lock,
-  Loader2,
-  Copy,
-  Check,
-} from 'lucide-react';
+import { cn } from '@/lib/utils';
+
+const SCOPES: Array<{ value: ContactFormData['scope']; label: string }> = [
+  { value: 'enterprise-role', label: 'IT Manager / enterprise role' },
+  { value: 'automation', label: 'OCR & QuickBooks automation' },
+  { value: 'erp-odoo', label: 'Odoo ERP & BI dashboards' },
+  { value: 'infrastructure', label: 'Networks, security & DR' },
+  { value: 'seo-web', label: 'Web engineering & SEO / AEO' },
+];
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
+  return (
+    <p id={id} className="mt-2 flex items-center gap-1.5 text-[13px] text-danger">
+      <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      {message}
+    </p>
+  );
+}
 
 export const ContactSection: React.FC = () => {
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copied, setCopied] = useState(false);
   const errorSummaryRef = useRef<HTMLDivElement>(null);
 
   const {
@@ -34,223 +39,133 @@ export const ContactSection: React.FC = () => {
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
     mode: 'onBlur',
-    defaultValues: {
-      name: '',
-      email: '',
-      scope: 'enterprise-role',
-      message: '',
-      website_honeypot: '',
-    },
+    defaultValues: { name: '', email: '', scope: 'enterprise-role', message: '', website_honeypot: '' },
   });
 
-  const handleCopyEmail = async () => {
+  const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(personalData.email);
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Fallback: ignore if clipboard access blocked
+      // Clipboard blocked — the mailto link still works.
     }
   };
 
   const onInvalid = (formErrors: FieldErrors<ContactFormData>) => {
-    if (Object.keys(formErrors).length > 0) {
-      setTimeout(() => {
-        errorSummaryRef.current?.focus();
-      }, 20);
-    }
+    if (Object.keys(formErrors).length > 0) setTimeout(() => errorSummaryRef.current?.focus(), 20);
   };
 
   const onSubmit = async (data: ContactFormData) => {
     setToast(null);
     try {
-      const response = await fetch('/api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
-
-      const resJson = await response.json();
-
-      if (!response.ok) {
-        throw new Error(resJson.error || 'Failed to dispatch packet transmission.');
-      }
-
-      setToast({
-        type: 'success',
-        message:
-          resJson.message ||
-          '>>> Packet received. Saad Zafar has been notified via priority relay. Expect response within 2-4 hours.',
-      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Message could not be sent. Please try again.');
+      setToast({ type: 'success', message: json.message || 'Thanks — your message is in. Expect a reply within a day.' });
       reset();
     } catch (err: unknown) {
-      const errMsg = err instanceof Error ? err.message : 'An error occurred during dispatch.';
-      setToast({
-        type: 'error',
-        message: errMsg,
-      });
+      setToast({ type: 'error', message: err instanceof Error ? err.message : 'Something went wrong. Please try again.' });
     }
   };
 
-  const errorEntries = Object.entries(errors).filter(
-    ([key]) => key !== 'website_honeypot'
-  ) as Array<[keyof ContactFormData, { message?: string }]>;
+  const errorEntries = Object.entries(errors).filter(([k]) => k !== 'website_honeypot') as Array<
+    [keyof ContactFormData, { message?: string }]
+  >;
+
+  const fieldClass = (hasError: boolean) => cn('field', hasError && 'border-danger focus:border-danger');
 
   return (
-    <section id="contact" aria-labelledby="contact-heading">
-      <GlassCard variant="high" className="p-6 sm:p-10 lg:p-12 overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-          
-          {/* Left Column: Direct Dispatch Channels (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-6">
-            <div>
-              <div className="flex items-center gap-2 mb-2">
-                <Send className="w-4 h-4 text-[#0369A1]" aria-hidden="true" />
-                <span className="font-mono text-[11px] uppercase text-[#0369A1] tracking-widest font-bold">
-                  TRANSMIT PACKET // CONTACT
-                </span>
-              </div>
-              <h2
-                id="contact-heading"
-                className="font-headline text-2xl sm:text-3xl lg:text-[36px] text-[#0F172A] font-bold leading-tight"
-              >
-                Let&apos;s build something reliable.
-              </h2>
-              <p className="text-sm sm:text-base text-[#475569] mt-3 leading-relaxed">
-                Whether you need a hands-on IT Manager to stabilize enterprise networks, an Odoo ERP administrator, or custom QuickBooks OCR automation, my console is open.
-              </p>
-            </div>
+    <section id="contact" aria-labelledby="contact-heading" className="border-t border-line">
+      <div className="shell py-20 sm:py-28 lg:py-32">
+        <p className="eyebrow" data-reveal>
+          <span className="text-signal">07</span>
+          <span aria-hidden="true"> — </span>Contact
+        </p>
 
-            {/* Direct Channels */}
-            <div className="space-y-3 pt-2">
-              
-              {/* Direct Email with Copy Button */}
-              <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200">
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="w-10 h-10 rounded-lg bg-[#F0F9FF] border border-[#BAE6FD] flex items-center justify-center text-[#0369A1] shrink-0">
-                    <Mail className="w-4 h-4" aria-hidden="true" />
-                  </div>
-                  <div className="flex flex-col min-w-0">
-                    <span className="font-mono text-[10px] text-[#475569] uppercase font-bold tracking-wider">
-                      DIRECT EMAIL
-                    </span>
-                    <a
-                      href={`mailto:${personalData.email}`}
-                      className="font-mono text-xs sm:text-sm text-[#0F172A] hover:text-[#0369A1] font-medium truncate transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1] rounded"
-                    >
-                      {personalData.email}
-                    </a>
-                  </div>
+        <div className="mt-8 grid gap-16 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-6" data-reveal>
+            <h2
+              id="contact-heading"
+              className="font-display text-5xl font-medium leading-[0.98] tracking-[-0.045em] text-fg sm:text-7xl lg:text-[5.25rem]"
+            >
+              Let&apos;s build something <span className="text-signal">reliable.</span>
+            </h2>
+            <p className="mt-8 max-w-md text-base leading-relaxed text-fg-muted sm:text-lg">
+              Hiring an IT Manager, stabilising a network, rolling out Odoo, or automating a manual
+              workflow — tell me what you&apos;re working on.
+            </p>
+
+            <div className="mt-12 border-t border-line">
+              <div className="flex items-center justify-between gap-3 border-b border-line py-5">
+                <div className="min-w-0">
+                  <p className="eyebrow">Email</p>
+                  <a
+                    href={`mailto:${personalData.email}`}
+                    className="mt-1 block truncate font-display text-lg text-fg transition-colors hover:text-signal sm:text-xl"
+                  >
+                    {personalData.email}
+                  </a>
                 </div>
                 <button
                   type="button"
-                  onClick={handleCopyEmail}
-                  aria-label="Copy email address to clipboard"
-                  className="min-w-[40px] min-h-[40px] px-2.5 rounded-lg border border-slate-200 bg-white hover:border-[#0369A1] text-[#475569] hover:text-[#0369A1] inline-flex items-center justify-center gap-1 font-mono text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1]"
+                  onClick={copyEmail}
+                  aria-label="Copy email address"
+                  className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 rounded-full border border-line-strong px-4 text-sm text-fg-muted transition-colors hover:border-fg-muted hover:text-fg"
                 >
-                  {copiedEmail ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-[#059669]" aria-hidden="true" />
-                      <span className="text-[#047857]">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span className="hidden sm:inline">Copy</span>
-                    </>
-                  )}
+                  {copied ? <Check className="h-4 w-4 text-signal" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+                  <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
-
-              {/* Direct Phone */}
-              <div className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200">
-                <div className="w-10 h-10 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center text-[#059669] shrink-0">
-                  <Phone className="w-4 h-4" aria-hidden="true" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="font-mono text-[10px] text-[#475569] uppercase font-bold tracking-wider">
-                    PHONE / WHATSAPP
-                  </span>
-                  <a
-                    href={`tel:${personalData.phone}`}
-                    className="font-mono text-xs sm:text-sm text-[#0F172A] hover:text-[#0369A1] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1] rounded"
-                  >
+              <div className="grid grid-cols-2 border-b border-line">
+                <div className="py-5 pr-4">
+                  <p className="eyebrow">Phone / WhatsApp</p>
+                  <a href={`tel:${personalData.phone}`} className="mt-1 block font-mono text-[15px] text-fg transition-colors hover:text-signal">
                     {personalData.phone}
                   </a>
                 </div>
-              </div>
-
-              {/* LinkedIn */}
-              <div className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200">
-                <div className="w-10 h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-[#0F172A] shrink-0">
-                  <Linkedin className="w-4 h-4" aria-hidden="true" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="font-mono text-[10px] text-[#475569] uppercase font-bold tracking-wider">
-                    LINKEDIN
-                  </span>
+                <div className="border-l border-line py-5 pl-5">
+                  <p className="eyebrow">LinkedIn</p>
                   <a
                     href={personalData.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-xs sm:text-sm text-[#0F172A] hover:text-[#0369A1] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1] rounded"
+                    className="mt-1 inline-flex items-center gap-1 font-mono text-[15px] text-fg transition-colors hover:text-signal"
                   >
-                    linkedin.com/in/szmughal
+                    /in/szmughal
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="sr-only">(opens in a new tab)</span>
                   </a>
                 </div>
               </div>
-
-              {/* Location */}
-              <div className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200">
-                <div className="w-10 h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-[#475569] shrink-0">
-                  <MapPin className="w-4 h-4" aria-hidden="true" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="font-mono text-[10px] text-[#475569] uppercase font-bold tracking-wider">
-                    LOCATION
-                  </span>
-                  <span className="font-mono text-xs sm:text-sm text-[#0F172A] font-medium">
-                    {personalData.coordinates}
-                  </span>
-                </div>
-              </div>
-
             </div>
           </div>
 
-          {/* Right Column: Accessible Interactive Session Form (7 cols) */}
-          <div className="lg:col-span-7 rounded-2xl bg-[#F8FAFC] border border-slate-200 p-6 sm:p-8">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200 mb-6">
-              <span className="font-mono text-xs sm:text-sm text-[#0369A1] font-bold">
-                &gt;_ INITIATE_SESSION()
-              </span>
-              <div className="flex items-center gap-1.5 text-[#475569] font-mono text-[11px] font-semibold">
-                <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>TLS ENCRYPTED</span>
-              </div>
-            </div>
-
-            <form onSubmit={handleSubmit(onSubmit, onInvalid)} noValidate className="space-y-4">
-              {/* Focusable Error Summary for Keyboard & Screen Reader Users */}
+          <div className="lg:col-span-6" data-reveal>
+            <form
+              onSubmit={handleSubmit(onSubmit, onInvalid)}
+              noValidate
+              className="rounded-3xl border border-line bg-panel p-6 sm:p-10"
+            >
               {submitCount > 0 && errorEntries.length > 0 && (
                 <div
                   ref={errorSummaryRef}
                   role="alert"
                   tabIndex={-1}
-                  aria-labelledby="contact-error-summary-title"
-                  className="p-4 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] focus:outline-none focus:ring-2 focus:ring-[#DC2626]"
+                  aria-labelledby="contact-errors-title"
+                  className="mb-8 rounded-2xl border border-danger/40 bg-danger-dim p-4 text-sm text-fg"
                 >
-                  <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase mb-2">
-                    <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <h3 id="contact-error-summary-title">Please fix the following fields:</h3>
-                  </div>
-                  <ul className="list-disc list-inside space-y-1 text-xs font-sans">
+                  <p id="contact-errors-title" className="font-medium">
+                    Please fix {errorEntries.length === 1 ? 'this field' : 'these fields'}:
+                  </p>
+                  <ul className="mt-2 list-inside list-disc space-y-1 text-fg-muted">
                     {errorEntries.map(([field, err]) => (
                       <li key={field}>
-                        <a
-                          href={`#${field}`}
-                          className="underline font-medium hover:text-[#7F1D1D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626] rounded"
-                        >
+                        <a href={`#${field}`} className="underline underline-offset-2 hover:text-fg">
                           {err?.message}
                         </a>
                       </li>
@@ -259,141 +174,115 @@ export const ContactSection: React.FC = () => {
                 </div>
               )}
 
-              {/* Honeypot field (hidden from genuine users, visible only to bots) */}
               <input
                 type="text"
                 {...register('website_honeypot')}
                 tabIndex={-1}
                 autoComplete="off"
-                className="hidden pointer-events-none opacity-0 h-0 w-0 absolute"
                 aria-hidden="true"
+                className="absolute h-0 w-0 opacity-0 pointer-events-none"
               />
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="flex flex-col gap-1.5">
-                  <label className="font-mono text-[11px] text-[#334155] uppercase font-bold" htmlFor="name">
-                    Full Name
+              <div className="grid gap-6 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="name" className="mb-2 block text-sm font-medium text-fg">
+                    Name
                   </label>
                   <input
                     id="name"
                     type="text"
-                    placeholder="e.g. Alex Henderson"
+                    autoComplete="name"
+                    placeholder="Alex Henderson"
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? 'name-error' : undefined}
                     {...register('name')}
-                    className={`w-full min-h-[44px] px-4 py-2.5 rounded-lg bg-white border focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1] text-[#0F172A] text-sm transition-colors placeholder:text-slate-400 font-sans ${
-                      errors.name ? 'border-[#DC2626]' : 'border-slate-300 focus:border-[#0369A1]'
-                    }`}
+                    className={fieldClass(Boolean(errors.name))}
                   />
-                  {errors.name && (
-                    <p id="name-error" className="font-mono text-[11px] text-[#B91C1C]">
-                      {errors.name.message}
-                    </p>
-                  )}
+                  <FieldError id="name-error" message={errors.name?.message} />
                 </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <label className="font-mono text-[11px] text-[#334155] uppercase font-bold" htmlFor="email">
-                    Work Email
+                <div>
+                  <label htmlFor="email" className="mb-2 block text-sm font-medium text-fg">
+                    Work email
                   </label>
                   <input
                     id="email"
                     type="email"
-                    placeholder="alex@enterprise.com"
+                    autoComplete="email"
+                    inputMode="email"
+                    placeholder="alex@company.com"
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? 'email-error' : undefined}
                     {...register('email')}
-                    className={`w-full min-h-[44px] px-4 py-2.5 rounded-lg bg-white border focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1] text-[#0F172A] text-sm transition-colors placeholder:text-slate-400 font-sans ${
-                      errors.email ? 'border-[#DC2626]' : 'border-slate-300 focus:border-[#0369A1]'
-                    }`}
+                    className={fieldClass(Boolean(errors.email))}
                   />
-                  {errors.email && (
-                    <p id="email-error" className="font-mono text-[11px] text-[#B91C1C]">
-                      {errors.email.message}
-                    </p>
-                  )}
+                  <FieldError id="email-error" message={errors.email?.message} />
                 </div>
               </div>
 
-              <div className="flex flex-col gap-1.5">
-                <label className="font-mono text-[11px] text-[#334155] uppercase font-bold" htmlFor="scope">
-                  Project / Inquiry Scope
+              <div className="mt-6">
+                <label htmlFor="scope" className="mb-2 block text-sm font-medium text-fg">
+                  What&apos;s it about?
                 </label>
-                <select
-                  id="scope"
-                  aria-invalid={Boolean(errors.scope)}
-                  aria-describedby={errors.scope ? 'scope-error' : undefined}
-                  {...register('scope')}
-                  className="w-full min-h-[44px] px-4 py-2.5 rounded-lg bg-white border border-slate-300 focus:border-[#0369A1] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1] text-[#0F172A] text-sm transition-colors font-sans"
-                >
-                  <option value="enterprise-role">IT Manager / Enterprise Architecture Role</option>
-                  <option value="automation">In-House OCR &amp; QuickBooks Automation</option>
-                  <option value="erp-odoo">Odoo ERP Administration &amp; BI Dashboards</option>
-                  <option value="infrastructure">Cisco Networks, Security &amp; Disaster Recovery</option>
-                  <option value="seo-web">Web Engineering &amp; Technical SEO / AEO</option>
+                <select id="scope" {...register('scope')} className={cn(fieldClass(false), 'cursor-pointer bg-night')}>
+                  {SCOPES.map((s) => (
+                    <option key={s.value} value={s.value}>
+                      {s.label}
+                    </option>
+                  ))}
                 </select>
-                {errors.scope && (
-                  <p id="scope-error" className="font-mono text-[11px] text-[#B91C1C]">
-                    {errors.scope.message}
-                  </p>
-                )}
               </div>
 
-              <div className="flex flex-col gap-1.5">
-                <label className="font-mono text-[11px] text-[#334155] uppercase font-bold" htmlFor="message">
-                  Message Details
+              <div className="mt-6">
+                <label htmlFor="message" className="mb-2 block text-sm font-medium text-fg">
+                  Message
                 </label>
                 <textarea
                   id="message"
-                  rows={4}
-                  placeholder="Describe your infrastructure goals, automation requirements, or timeline..."
+                  rows={5}
+                  placeholder="Goals, current setup, timeline…"
                   aria-invalid={Boolean(errors.message)}
-                  aria-describedby={errors.message ? 'message-error' : undefined}
+                  aria-describedby={errors.message ? 'message-error' : 'message-hint'}
                   {...register('message')}
-                  className={`w-full px-4 py-2.5 rounded-lg bg-white border focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1] text-[#0F172A] text-sm transition-colors placeholder:text-slate-400 resize-none font-sans ${
-                    errors.message ? 'border-[#DC2626]' : 'border-slate-300 focus:border-[#0369A1]'
-                  }`}
+                  className={cn(fieldClass(Boolean(errors.message)), 'resize-y')}
                 />
-                {errors.message && (
-                  <p id="message-error" className="font-mono text-[11px] text-[#B91C1C]">
-                    {errors.message.message}
+                {errors.message ? (
+                  <FieldError id="message-error" message={errors.message.message} />
+                ) : (
+                  <p id="message-hint" className="mt-2 text-[13px] text-fg-subtle">
+                    At least 10 characters.
                   </p>
                 )}
               </div>
 
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full min-h-[48px] py-3 px-5 rounded-lg font-mono text-sm text-white bg-[#0369A1] hover:bg-[#075985] font-semibold shadow-xs active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1] focus-visible:ring-offset-2"
-              >
+              <button type="submit" disabled={isSubmitting} className="btn-primary mt-8 w-full">
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                    <span>Transmitting Packet...</span>
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    Sending…
                   </>
                 ) : (
                   <>
-                    <span>Dispatch Message</span>
-                    <Terminal className="w-4 h-4" aria-hidden="true" />
+                    Send message
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </>
                 )}
               </button>
 
-              {/* Accessible Toast Alert */}
               <div aria-live="polite">
                 {toast && (
                   <div
                     role="status"
-                    className={`p-3.5 rounded-xl font-mono text-xs text-center font-medium flex items-center justify-center gap-2 ${
+                    className={cn(
+                      'mt-5 flex items-start gap-2.5 rounded-2xl border p-4 text-sm',
                       toast.type === 'success'
-                        ? 'bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857]'
-                        : 'bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C]'
-                    }`}
+                        ? 'border-signal/40 bg-signal-dim text-fg'
+                        : 'border-danger/40 bg-danger-dim text-fg'
+                    )}
                   >
                     {toast.type === 'success' ? (
-                      <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-signal" aria-hidden="true" />
                     ) : (
-                      <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-danger" aria-hidden="true" />
                     )}
                     <span>{toast.message}</span>
                   </div>
@@ -401,9 +290,8 @@ export const ContactSection: React.FC = () => {
               </div>
             </form>
           </div>
-
         </div>
-      </GlassCard>
+      </div>
     </section>
   );
 };

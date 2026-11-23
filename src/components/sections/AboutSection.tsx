@@ -1,102 +1,61 @@
-'use client';
-
 import React from 'react';
 import Image from 'next/image';
 import { personalData } from '@/data/personal';
-import { TagPill } from '@/components/ui/TagPill';
-import { TiltCard } from '@/components/motion/TiltCard';
-import { GlassCard } from '@/components/ui/GlassCard';
-import { Compass, Terminal, Cpu, Shield, Bot, Router, Search } from 'lucide-react';
+import { Section } from '@/components/ui/Section';
 
 export const AboutSection: React.FC = () => {
-  const iconMap: Record<string, React.ReactNode> = {
-    terminal: <Terminal className="w-3.5 h-3.5 text-[#0369A1]" />,
-    apps: <Cpu className="w-3.5 h-3.5 text-[#059669]" />,
-    shield: <Shield className="w-3.5 h-3.5 text-[#0369A1]" />,
-    bot: <Bot className="w-3.5 h-3.5 text-[#059669]" />,
-    router: <Router className="w-3.5 h-3.5 text-[#0369A1]" />,
-    search: <Search className="w-3.5 h-3.5 text-[#334155]" />,
-  };
-
   return (
-    <section id="about" aria-labelledby="about-heading">
-      <GlassCard variant="high" className="p-6 sm:p-10 lg:p-12 overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          
-          {/* Left Column: Real Corporate Headshot Card with 3D Tilt (5 cols) */}
-          <div className="lg:col-span-5 flex justify-center">
-            <TiltCard maxTilt={5} className="w-full max-w-[360px]">
-              <div
-                id="portrait-card"
-                className="relative w-full rounded-2xl bg-white border border-slate-200 shadow-raised overflow-hidden"
-              >
-                <div className="relative w-full overflow-hidden bg-slate-100 aspect-[935/1024]">
-                  <Image
-                    src={personalData.portraitUrl}
-                    alt={personalData.portraitAlt}
-                    width={935}
-                    height={1024}
-                    priority
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
+    <Section
+      id="about"
+      index="01"
+      label="Profile"
+      title={
+        <>
+          Bridging core infrastructure stability with{' '}
+          <span className="text-fg-subtle">high&#8209;ROI automation.</span>
+        </>
+      }
+    >
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+        <figure className="lg:col-span-3" data-reveal>
+          <div className="relative aspect-[935/1024] w-full max-w-[320px] overflow-hidden rounded-2xl border border-line bg-panel">
+            <Image
+              src={personalData.portraitUrl}
+              alt={personalData.portraitAlt}
+              fill
+              sizes="(min-width: 1024px) 280px, 320px"
+              className="object-cover object-top"
+            />
+          </div>
+          <figcaption className="mt-4 font-mono text-[12px] leading-relaxed text-fg-subtle">
+            Saad Zafar
+            <br />
+            Karachi, Pakistan
+          </figcaption>
+        </figure>
 
-                {/* Clean Caption Strip Below Headshot */}
-                <div className="p-4 bg-white border-t border-slate-100 flex flex-col gap-0.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-headline text-base font-bold text-[#0F172A]">
-                      Saad Zafar
-                    </span>
-                    <span className="font-mono text-[11px] text-[#0369A1] bg-[#F0F9FF] px-2 py-0.5 rounded border border-[#BAE6FD] font-semibold">
-                      PK // UTC+5
-                    </span>
-                  </div>
-                  <span className="font-mono text-xs text-[#475569]">
-                    IT Manager &amp; Systems Architect
-                  </span>
-                </div>
-              </div>
-            </TiltCard>
+        <div className="lg:col-span-9" data-reveal>
+          <div className="grid gap-8 text-base leading-relaxed text-fg-muted sm:text-[17px] md:grid-cols-2 md:gap-10">
+            <p className="text-lg leading-relaxed text-fg sm:text-xl md:col-span-2 md:max-w-3xl">
+              {personalData.bioParagraphs[0]}
+            </p>
+            {personalData.bioParagraphs.slice(1).map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
+            ))}
           </div>
 
-          {/* Right Column: Editorial Bio & Architectural Philosophy (7 cols) */}
-          <div className="lg:col-span-7 flex flex-col gap-5">
-            <div className="flex items-center gap-2">
-              <Compass className="w-4 h-4 text-[#0369A1]" aria-hidden="true" />
-              <span className="font-mono text-[11px] uppercase text-[#0369A1] tracking-widest font-bold">
-                ARCHITECTURAL PROFILE
-              </span>
-            </div>
-
-            <h2
-              id="about-heading"
-              className="font-headline text-2xl sm:text-3xl lg:text-[34px] text-[#0F172A] font-bold leading-tight"
-            >
-              {personalData.bioHeading}
-            </h2>
-
-            <div className="space-y-3.5 text-sm sm:text-base text-[#334155] leading-relaxed max-w-[65ch]">
-              {personalData.bioParagraphs.map((para, i) => (
-                <p key={i}>{para}</p>
-              ))}
-            </div>
-
-            {/* Tech Tag Chips */}
-            <div className="flex flex-wrap gap-2 pt-2">
+          <div className="mt-12 border-t border-line pt-8">
+            <p className="eyebrow mb-4">Core stack</p>
+            <ul className="flex flex-wrap gap-2">
               {personalData.techTags.map((tag) => (
-                <TagPill
-                  key={tag.label}
-                  variant="slate"
-                  icon={iconMap[tag.icon] || <Terminal className="w-3.5 h-3.5" />}
-                >
+                <li key={tag.label} className="chip">
                   {tag.label}
-                </TagPill>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-
         </div>
-      </GlassCard>
-    </section>
+      </div>
+    </Section>
   );
 };

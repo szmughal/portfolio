@@ -3,38 +3,32 @@
 @tailwind utilities;
 
 :root {
-  --color-primary: #0F172A;
-  --color-accent: #0369A1;
-  --color-signal: #059669;
-  --color-background: #F8FAFC;
-  --color-card: #FFFFFF;
-  --color-obsidian: #0B1120;
-  --color-border: #E2E8F0;
-  --color-muted: #475569;
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
-  --space-2xl: 48px;
-  --space-3xl: 64px;
+  --color-night: #0a0b0d;
+  --color-panel: #111318;
+  --color-raised: #171a20;
+  --color-line: #24272e;
+  --color-fg: #edeef0;
+  --color-fg-muted: #a3a6ae;
+  --color-signal: #c2f26b;
+  --header-h: 64px;
+  color-scheme: dark;
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    background-color: var(--color-night);
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     margin: 0;
-    padding: 0;
-    overscroll-behavior: none;
-    background-color: var(--color-background);
-    color: var(--color-primary);
+    background-color: var(--color-night);
+    color: var(--color-fg);
+    overscroll-behavior-y: none;
   }
 
   section[id] {
-    scroll-margin-top: 96px;
+    scroll-margin-top: calc(var(--header-h) + 16px);
   }
 
   h1,
@@ -42,32 +36,84 @@
   h3 {
     text-wrap: balance;
   }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-night);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
 }
 
-/* Swiss Architectural Hairline Grid Canvas */
-.swiss-grid-bg {
-  background-color: #F8FAFC;
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply font-mono text-eyebrow uppercase text-fg-subtle;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition-colors duration-200 ease-out disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-signal text-signal-ink hover:bg-signal-hover;
+  }
+
+  .btn-ghost {
+    @apply btn border border-line-strong text-fg hover:border-fg-muted hover:bg-white/[0.03];
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line px-3 py-1 font-mono text-[12px] leading-5 text-fg-muted;
+  }
+
+  .field {
+    @apply w-full min-h-[48px] rounded-xl border border-line bg-night px-4 py-3 text-[15px] text-fg placeholder:text-fg-subtle transition-colors duration-200 focus:border-signal focus:outline-none focus:ring-0;
+  }
+}
+
+/* Subtle film grain + top glow, purely decorative */
+.page-glow {
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(194, 242, 107, 0.07), transparent 60%),
+    radial-gradient(40rem 24rem at -10% 10%, rgba(255, 255, 255, 0.03), transparent 60%);
+}
+
+.hairline-grid {
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at 70% 0%, black 20%, transparent 70%);
 }
 
-/* Elevated Swiss Light Surface */
-.surface-card {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.07);
+/* Reveal initial state is applied by JS only (no-JS & reduced-motion stay visible) */
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
 }
 
-/* Dark Obsidian Telemetry & Code Surface */
-.surface-obsidian {
-  background: #0B1120;
-  border: 1px solid #1E293B;
-  color: #F8FAFC;
+.status-dot {
+  animation: pulse-dot 2.4s ease-in-out infinite;
 }
 
-/* Respect Reduced Motion Preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -81,18 +127,17 @@
   }
 }
 
-/* Clean Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F1F5F9;
+  background: var(--color-night);
 }
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #2a2e36;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+  background: #3a3f4a;
 }

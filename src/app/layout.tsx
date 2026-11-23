@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { spaceGrotesk, inter, jetbrainsMono } from './fonts';
 import './globals.css';
 
@@ -66,6 +66,11 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: '#0A0B0D',
+  colorScheme: 'dark',
+};
+
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -121,7 +126,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script
@@ -129,10 +134,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className="swiss-grid-bg font-sans text-[#0F172A] antialiased selection:bg-sky-100 selection:text-sky-950 min-h-screen">
+      <body className="min-h-screen bg-night font-sans text-fg antialiased">
         <a
-          href="#hero"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:bg-[#0369A1] focus:text-white focus:rounded-lg focus:shadow-lg focus:font-mono focus:text-xs focus:font-semibold"
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-signal focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-signal-ink"
         >
           Skip to main content
         </a>

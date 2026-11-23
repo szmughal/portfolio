@@ -1,12 +1,12 @@
 # Saad Zafar — Enterprise Systems & IT Operations Portfolio
 
-Production portfolio website redesigned with the **`ui-ux-pro-max` v2.15.0** design intelligence system, combining **Swiss Architectural Minimalism** with an **Asymmetric Bento Box** layout, interactive 3D network topology, GSAP scroll choreography, and WCAG AA+ accessibility.
+Production portfolio website with a dark editorial "Operator" design: near-black canvas, a single lime signal accent, oversized Space Grotesk headlines, and numbered hairline-ruled sections. Built with the **`ui-ux-pro-max`** design intelligence system and WCAG AA contrast throughout.
 
 ## Stack
 - **Framework**: Next.js 15 (App Router) + TypeScript + React 19
 - **Styling & Tokens**: Tailwind CSS + CSS Custom Properties (`design-system/saad-zafar/MASTER.md`, `tokens.css`, `tokens.json`)
 - **Typography**: `next/font` for `Space Grotesk`, `Inter`, and `JetBrains Mono`
-- **Motion & 3D**: Framer Motion (spring 3D card tilt + filtered grid transitions), GSAP + ScrollTrigger (wave staggers, metric count-ups, scroll-drawn timeline), Lenis (smooth scroll), React Three Fiber + Three.js (lazy-loaded 3D core topology with mobile static fallback & GPU cleanup)
+- **Motion**: GSAP + ScrollTrigger (fade-up reveals, metric count-up) and Lenis smooth scroll, both disabled under `prefers-reduced-motion`
 - **Forms & Validation**: React Hook Form + Zod + Resend API route (`/api/contact`) with honeypot, rate limiting, and accessible focusable error summary
 - **Deployment**: Vercel
 
@@ -19,12 +19,10 @@ Generated via `ui-ux-pro-max`:
 - `design-system/saad-zafar/tokens.css` & `tokens.json` — Exported semantic color and spacing tokens
 - `design-system/saad-zafar/preview.html` — Token preview sheet
 
-**Palette Summary**:
-- Canvas: `#F8FAFC` (with 64px architectural hairline grid)
-- Card Surface: `#FFFFFF` (`1px solid #E2E8F0`)
-- Dark Telemetry / Code Surface: `#0B1120` (Obsidian)
-- Primary Ink: `#0F172A` | Muted Ink: `#475569`
-- Cobalt Accent: `#0369A1` | Signal Emerald: `#059669`
+**Current design** — `design-system/saad-zafar/pages/redesign.md` (overrides MASTER for the home page):
+- Canvas `#0A0B0D` · Panel `#111318` · Hairline `#24272E`
+- Text `#EDEEF0` / muted `#A3A6AE` / subtle `#80848E`
+- Signal accent `#C2F26B` (CTA, index numbers, status) · Error `#FF7A6B`
 
 ---
 
