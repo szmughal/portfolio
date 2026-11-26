@@ -120,8 +120,8 @@ export const AboutSection: React.FC = () => {
   return (
     <section id="about" aria-labelledby="about-heading" className="relative">
       <div className="shell py-24 sm:py-32">
-        <div className="grid items-center gap-16 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-5" data-reveal>
+        <div className="grid items-center gap-14 sm:gap-16 lg:grid-cols-12 lg:gap-10">
+          <div className="min-w-0 lg:col-span-5" data-reveal>
             <Eyebrow index="01" label="About" />
             <h2 id="about-heading" className={cn(headingClass, 'mt-6')}>
               Hi, I&apos;m <span className="accent text-signal">Saad.</span>
@@ -145,11 +145,11 @@ export const AboutSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-4" data-reveal>
+          <div className="min-w-0 lg:col-span-4" data-reveal>
             <IdBadge />
           </div>
 
-          <div className="lg:col-span-3" data-reveal>
+          <div className="min-w-0 lg:col-span-3" data-reveal>
             <p className="eyebrow">Quick facts</p>
             <dl className="mt-5 border-t border-line">
               {FACTS.map((f) => (

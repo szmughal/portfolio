@@ -90,7 +90,7 @@ export const HeroSection: React.FC = () => {
               </div>
             </div>
           </div>
-          <div className="mt-10 flex items-center justify-between border-t border-line pt-5 font-mono text-[12px] uppercase tracking-[0.08em] text-fg-subtle">
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5 font-mono text-[11px] uppercase tracking-[0.08em] text-fg-subtle sm:text-[12px]">
             <span>{personalData.coordinates}</span>
             <a href="#about" className="inline-flex items-center gap-2 transition-colors hover:text-fg">
               Scroll to explore

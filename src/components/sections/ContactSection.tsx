@@ -90,7 +90,7 @@ export const ContactSection: React.FC = () => {
         <div className="relative mt-8" data-reveal>
           <h2
             id="contact-heading"
-            className="font-display text-[3.25rem] font-black leading-[0.9] tracking-[-0.055em] text-fg sm:text-8xl lg:text-[8.5rem]"
+            className="font-display text-[2.6rem] font-black leading-[0.92] tracking-[-0.055em] text-fg sm:text-8xl lg:text-[8.5rem]"
           >
             Let&apos;s build
             <br />
@@ -116,7 +116,7 @@ export const ContactSection: React.FC = () => {
         </div>
 
         <div className="mt-16 grid gap-16 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-6" data-reveal>
+          <div className="min-w-0 lg:col-span-6" data-reveal>
             <p className="max-w-md text-base leading-relaxed text-fg-muted sm:text-lg">
               Hiring an IT Manager, stabilising a network, rolling out Odoo, or automating a manual
               workflow — tell me what you&apos;re working on.
@@ -124,11 +124,11 @@ export const ContactSection: React.FC = () => {
 
             <div className="mt-12 border-t border-line">
               <div className="flex items-center justify-between gap-3 border-b border-line py-5">
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <p className="eyebrow">Write to me</p>
                   <a
                     href={`mailto:${personalData.email}`}
-                    className="mt-2 block truncate font-display text-xl font-bold tracking-[-0.02em] text-fg underline decoration-line-strong decoration-2 underline-offset-[10px] transition-colors hover:text-signal hover:decoration-signal sm:text-3xl"
+                    className="mt-2 block truncate font-display text-lg font-bold tracking-[-0.02em] text-fg underline decoration-line-strong decoration-2 underline-offset-[10px] transition-colors hover:text-signal hover:decoration-signal sm:text-3xl"
                   >
                     {personalData.email}
                   </a>
@@ -143,20 +143,20 @@ export const ContactSection: React.FC = () => {
                   <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
-              <div className="grid grid-cols-2 border-b border-line">
-                <div className="py-5 pr-4">
+              <div className="grid grid-cols-1 border-b border-line sm:grid-cols-2">
+                <div className="border-b border-line py-5 sm:border-b-0 sm:pr-4">
                   <p className="eyebrow">Phone / WhatsApp</p>
-                  <a href={`tel:${personalData.phone}`} className="mt-1 block font-mono text-[15px] text-fg transition-colors hover:text-signal">
+                  <a href={`tel:${personalData.phone}`} className="mt-1 block font-mono text-[14px] text-fg transition-colors hover:text-signal sm:text-[15px]">
                     {personalData.phone}
                   </a>
                 </div>
-                <div className="border-l border-line py-5 pl-5">
+                <div className="py-5 sm:border-l sm:border-line sm:pl-5">
                   <p className="eyebrow">LinkedIn</p>
                   <a
                     href={personalData.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1 inline-flex items-center gap-1 font-mono text-[15px] text-fg transition-colors hover:text-signal"
+                    className="mt-1 inline-flex items-center gap-1 font-mono text-[14px] text-fg transition-colors hover:text-signal sm:text-[15px]"
                   >
                     /in/szmughal
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -167,7 +167,7 @@ export const ContactSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-6" data-reveal>
+          <div className="min-w-0 lg:col-span-6" data-reveal>
             <form
               onSubmit={handleSubmit(onSubmit, onInvalid)}
               noValidate

@@ -29,32 +29,32 @@ export const CaseStudySection: React.FC = () => {
         </div>
 
         {/* Featured split */}
-        <div className="mt-20 grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-5" data-reveal>
+        <div className="mt-14 grid items-center gap-10 sm:mt-20 sm:gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="min-w-0 lg:col-span-5" data-reveal>
             <div className="h-px w-full bg-gradient-to-r from-signal/70 to-transparent" aria-hidden="true" />
-            <p className="mt-6 font-mono text-[12px] uppercase tracking-[0.1em] text-fg-subtle">
+            <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.1em] text-fg-subtle sm:text-[12px]">
               <span className="text-signal">01.</span> Key achievement · Enter and Post LLC
             </p>
-            <h3 className="mt-5 font-display text-4xl font-black uppercase tracking-[-0.03em] text-fg sm:text-5xl">Statement Ops</h3>
-            <p className="mt-2 font-mono text-[12px] uppercase tracking-[0.1em] text-fg-muted">Financial extraction engine</p>
-            <p className="mt-6 text-base leading-relaxed text-fg-muted">{caseStudyData.subtitle}</p>
+            <h3 className="mt-4 font-display text-3xl font-black uppercase tracking-[-0.03em] text-fg sm:mt-5 sm:text-5xl">Statement Ops</h3>
+            <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.1em] text-fg-muted sm:text-[12px]">Financial extraction engine</p>
+            <p className="mt-5 text-[15px] leading-relaxed text-fg-muted sm:mt-6 sm:text-base">{caseStudyData.subtitle}</p>
             <ul className="mt-6 space-y-3">
               {showcase.highlights.map((h) => (
-                <li key={h} className="flex gap-3 text-[15px] leading-relaxed text-fg">
+                <li key={h} className="flex items-start gap-3 text-[14px] leading-relaxed text-fg sm:text-[15px]">
                   <Check className="mt-1 h-4 w-4 shrink-0 text-signal" aria-hidden="true" />
-                  {h}
+                  <span className="min-w-0 break-words">{h}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="lg:col-span-7" data-reveal>
-            <figure className="overflow-hidden rounded-2xl border border-line-strong bg-night shadow-[0_40px_120px_-40px_rgba(194,242,107,0.25)]">
-              <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-                <span className="h-2.5 w-2.5 rounded-full bg-line-strong" aria-hidden="true" />
-                <span className="h-2.5 w-2.5 rounded-full bg-line-strong" aria-hidden="true" />
-                <span className="h-2.5 w-2.5 rounded-full bg-line-strong" aria-hidden="true" />
-                <span className="ml-3 truncate font-mono text-[12px] text-fg-subtle">{showcase.documentLabel}</span>
+          <div className="min-w-0 lg:col-span-7" data-reveal>
+            <figure className="w-full max-w-full overflow-hidden rounded-2xl border border-line-strong bg-night shadow-[0_40px_120px_-40px_rgba(194,242,107,0.25)]">
+              <div className="flex min-w-0 items-center gap-2 border-b border-line px-3.5 py-2.5 sm:px-4 sm:py-3">
+                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-line-strong" aria-hidden="true" />
+                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-line-strong" aria-hidden="true" />
+                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-line-strong" aria-hidden="true" />
+                <span className="ml-2 min-w-0 flex-1 truncate font-mono text-[11px] text-fg-subtle sm:ml-3 sm:text-[12px]">{showcase.documentLabel}</span>
               </div>
               <Image
                 src={showcase.imageUrl}
@@ -69,22 +69,22 @@ export const CaseStudySection: React.FC = () => {
         </div>
 
         {/* Numbers */}
-        <dl className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-3" data-reveal>
-          <div className="bg-[#0b0c0e] p-7 sm:p-9">
+        <dl className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:mt-16 sm:grid-cols-3" data-reveal>
+          <div className="bg-[#0b0c0e] p-6 sm:p-9">
             <dt className="eyebrow">Before · manual entry</dt>
-            <dd className="mt-4 font-display text-6xl font-black tracking-[-0.05em] text-fg-subtle line-through decoration-danger/70 decoration-[3px]">
+            <dd className="mt-3 font-display text-5xl font-black tracking-[-0.05em] text-fg-subtle line-through decoration-danger/70 decoration-[3px] sm:mt-4 sm:text-6xl">
               45<span className="text-2xl font-bold"> min</span>
             </dd>
           </div>
-          <div className="bg-[#0b0c0e] p-7 sm:p-9">
+          <div className="bg-[#0b0c0e] p-6 sm:p-9">
             <dt className="eyebrow">After · Statement Ops</dt>
-            <dd className="mt-4 font-display text-6xl font-black tracking-[-0.05em] text-fg">
+            <dd className="mt-3 font-display text-5xl font-black tracking-[-0.05em] text-fg sm:mt-4 sm:text-6xl">
               6.2<span className="text-2xl font-bold"> min</span>
             </dd>
           </div>
-          <div className="bg-signal p-7 text-signal-ink sm:p-9">
+          <div className="bg-signal p-6 text-signal-ink sm:p-9">
             <dt className="font-mono text-eyebrow uppercase">Time saved per batch</dt>
-            <dd className="mt-4 font-display text-6xl font-black tracking-[-0.05em] sm:text-7xl">−85%</dd>
+            <dd className="mt-3 font-display text-5xl font-black tracking-[-0.05em] sm:mt-4 sm:text-7xl">−85%</dd>
           </div>
         </dl>
 

@@ -46,7 +46,7 @@ export const ExperienceSection: React.FC = () => {
               }`}
             />
 
-            <article className="rounded-3xl border border-line bg-panel p-6 sm:p-8 md:col-span-2 md:ml-14">
+            <article className="min-w-0 rounded-3xl border border-line bg-panel p-6 sm:p-8 md:col-span-2 md:ml-14">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-fg-subtle">{job.period}</p>
                 {job.isCurrent && (
