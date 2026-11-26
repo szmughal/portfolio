@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { interTight, instrumentSerif, inter, jetbrainsMono } from './fonts';
 import './globals.css';
 
-const siteUrl = 'https://saadzafar.vercel.app';
+const siteUrl = 'https://szmughal.vercel.app';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
