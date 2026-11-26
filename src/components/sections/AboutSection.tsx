@@ -90,7 +90,7 @@ function IdBadge() {
           <div className="flip-face flip-back absolute inset-0 flex flex-col overflow-hidden rounded-[22px] bg-night p-6 text-fg ring-1 ring-white/10">
             <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-signal">On the record</p>
             <ul className="mt-4 space-y-2.5 text-[13px] text-fg-muted">
-              {['Cisco CCNA curriculum', 'Standard Chartered baseline', 'Soneri Bank SLA support', 'Odoo ERP administrator', 'Google Workspace admin', 'Symantec EPP console'].map((c) => (
+              {['Cisco CCNA curriculum', 'Standard Chartered baseline', 'Soneri Bank SLA support', 'Odoo ERP administrator', 'Google Workspace admin', 'Symantec SEPM console'].map((c) => (
                 <li key={c} className="flex items-center gap-2.5">
                   <span className="h-1 w-1 rounded-full bg-signal" aria-hidden="true" />
                   {c}

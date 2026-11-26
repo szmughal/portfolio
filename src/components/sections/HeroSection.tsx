@@ -10,7 +10,7 @@ const TICKER = [
   'Python OCR',
   'Active Directory',
   'Google Workspace',
-  'Symantec EPP',
+  'Symantec SEPM',
   'PostgreSQL',
   'Metabase BI',
   'QuickBooks Automation',

@@ -40,7 +40,7 @@ export const stackElements: StackElement[] = [
   { symbol: 'Sf', name: 'Shopify', family: 'erp', note: 'B2C storefront synced with Odoo.' },
   { symbol: 'Qb', name: 'QuickBooks', family: 'erp', note: 'Import-ready batches from Statement Ops.' },
 
-  { symbol: 'Sy', name: 'Symantec EPP', family: 'security', note: 'Endpoint protection console governance.' },
+  { symbol: 'Sy', name: 'Symantec SEPM', family: 'security', note: 'Endpoint protection console governance.' },
   { symbol: 'Dm', name: 'SPF / DKIM / DMARC', family: 'security', note: 'Domain email authentication.' },
   { symbol: 'Mg', name: 'Mega Cloud', family: 'security', note: 'Off-site cloud backup tier.' },
   { symbol: 'Eu', name: 'EaseUS', family: 'security', note: 'Weekly encrypted local backup mirrors.' },

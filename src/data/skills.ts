@@ -56,7 +56,7 @@ export const skillsData: SkillItem[] = [
     title: "Cybersecurity & Hybrid Disaster Recovery",
     description:
       "Symantec Endpoint Protection console governance, strict SPF/DKIM/DMARC domain authentication, multi-tier automated backups (Mega Cloud paired with weekly encrypted EaseUS Todo Backup local mirrors), and Hikvision IP surveillance.",
-    tags: ["Symantec EPP", "SPF/DKIM/DMARC", "Mega + EaseUS"],
+    tags: ["Symantec SEPM", "SPF/DKIM/DMARC", "Mega + EaseUS"],
     icon: "shield_with_heart",
     colSpan: "lg:col-span-7",
     accentColor: "emerald",
