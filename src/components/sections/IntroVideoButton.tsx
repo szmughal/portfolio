@@ -28,7 +28,7 @@ export function IntroVideoButton() {
         <span className="grid h-12 w-12 place-items-center rounded-full bg-fg text-night transition-colors duration-200 group-hover:bg-signal">
           <Play className="ml-0.5 h-4 w-4" aria-hidden="true" />
         </span>
-        Watch intro <span className="font-mono text-[12px] text-fg-subtle">0:13</span>
+        Watch intro <span className="font-mono text-[12px] text-fg-subtle">0:15</span>
       </button>
 
       <dialog

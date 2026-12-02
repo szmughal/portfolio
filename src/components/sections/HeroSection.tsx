@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import { ArrowRight, ArrowDown, FileDown } from 'lucide-react';
+import { ArrowRight, ArrowDown } from 'lucide-react';
 import { personalData } from '@/data/personal';
 import { IntroVideoButton } from './IntroVideoButton';
 
@@ -83,15 +83,6 @@ export const HeroSection: React.FC = () => {
                 <a href="#work" className="btn-primary">
                   Explore work
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-                <a
-                  href="/Saad_Zafar_Resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-ghost"
-                >
-                  <FileDown className="h-4 w-4 text-signal" aria-hidden="true" />
-                  Download CV
                 </a>
                 <a href="#contact" className="btn-ghost">
                   Let&apos;s talk

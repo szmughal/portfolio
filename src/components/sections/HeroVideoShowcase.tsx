@@ -15,7 +15,7 @@ export function HeroVideoShowcase({ autoPlay = true }: { autoPlay?: boolean } = 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(13.5);
+  const [duration, setDuration] = useState(15);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -76,8 +76,8 @@ export function HeroVideoShowcase({ autoPlay = true }: { autoPlay?: boolean } = 
       >
         <video
           ref={videoRef}
-          src="/hero-showreel.webm?v=2"
-          poster="/hero-showreel-poster.png?v=2"
+          src="/hero-showreel.webm?v=3"
+          poster="/hero-showreel-poster.png?v=3"
           muted
           loop
           playsInline
@@ -89,7 +89,7 @@ export function HeroVideoShowcase({ autoPlay = true }: { autoPlay?: boolean } = 
             if (Number.isFinite(d) && d > 0) setDuration(d);
           }}
           onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
-          aria-label="13.5-second personal introduction featuring Saad Zafar, banking-grade infrastructure uptime, Statement Ops OCR software, and live web platforms"
+          aria-label="15-second personal introduction featuring Saad Zafar, enterprise infrastructure uptime, Statement Ops OCR software, 8+ live websites, and SEO/AEO/GEO growth"
           className="block h-full w-full object-cover"
         />
         {!isPlaying && (
