@@ -42,22 +42,22 @@ function buildKnowledgeAnswer(rawQuery: string): BotReply {
     };
   }
 
-  // 1. Statement Ops / OCR / QuickBooks / Automation
+  // 1. Statement Ops / OCR / QuickBooks / Automation / Awards / Achievements / Lead Scraper
   if (
-    /ocr|statement\s*ops|quickbooks|invoice|pdf|excel|reconcil|automat|python|85%|ai\s*workflow|agentic/.test(
+    /ocr|statement\s*ops|quickbooks|invoice|pdf|excel|reconcil|automat|python|85%|ai\s*workflow|agentic|award|achieve|scraper|lead\s*gen/.test(
       q
     )
   ) {
     return {
-      reply: `**${caseStudyData.title}**\n\nSaad engineered and deployed **Statement Ops** in-house at Enter and Post LLC to eliminate manual bookkeeping bottlenecks:\n\n• **85% Time Reduction:** Cut batch processing from ~45 minutes down to 6.2 minutes.\n• **Mathematical Balance Audit:** Automatically verifies \`Closing = Opening + Credits − Debits\`, flags running-balance variances, and supports one-click debit/credit swaps.\n• **Accounting Exports:** Bulk-approves validated rows and exports clean Excel (\`.xlsx\`), CSV, and PDF summary workbooks ready for QuickBooks.\n• **Agentic AI Workflows:** Also builds Claude Code, Antigravity, and ChatGPT scraping/automation pipelines integrated with GoHighLevel and Mailchimp.`,
+      reply: `**Awards & Key Achievements — Automation & Growth Engineering**\n\n• **OCR-to-Excel for Accounting (Statement Ops):** Engineered an in-house Python OCR & mathematical verification engine converting multi-page scanned PDF bank statements/invoices into QuickBooks-ready \`.xlsx\` & CSV batches—cutting monthly data-entry time by **85%**.\n• **Automated Lead Scraper for Sales Team:** Built agentic AI scraping & enrichment pipelines (Claude Code, Antigravity, ChatGPT) feeding qualified B2B leads directly into Mailchimp and GoHighLevel CRM funnels.\n• **SEO, AEO & GEO for Organic Leads:** Implemented On-Page SEO, Technical SEO, and AEO/GEO across **8+ live production websites** to rank on Google and inside LLM models (ChatGPT, Claude, Gemini, Perplexity) for consistent organic inbound leads.`,
       actions: [
         { label: 'Inspect Statement Ops Case Study', href: '#case-study' },
-        { label: 'Start a Project with Saad', href: '#contact' },
+        { label: 'Download Updated CV (PDF)', href: '/Saad_Zafar_Resume.pdf' },
       ],
       suggestions: [
         'Show all 9 live websites & SEO work',
         'What is Saad’s Odoo ERP experience?',
-        'How can I hire or contact Saad?',
+        'How can I contact Saad?',
       ],
     };
   }
@@ -170,10 +170,10 @@ function buildKnowledgeAnswer(rawQuery: string): BotReply {
     )
   ) {
     return {
-      reply: `**Available for Enterprise IT Leadership, Systems Advisory & Automation Projects**\n\nYou can reach **Saad Zafar** directly through any of the following channels:\n\n• **Email:** ${personalData.email}\n• **Phone / WhatsApp:** ${personalData.phone}\n• **Location:** ${personalData.coordinates} (Global Remote Ready)\n• **LinkedIn:** ${personalData.linkedin}\n• **GitHub:** ${personalData.github}\n\nOr use the contact form right on this page to send a direct message.`,
+      reply: `**Available for Enterprise IT Leadership, Systems Advisory & Automation Projects**\n\nYou can reach **Saad Zafar** directly through any of the following channels:\n\n• **Email:** ${personalData.email}\n• **Phone / WhatsApp:** ${personalData.phone}\n• **Location:** ${personalData.coordinates} (Global Remote Ready)\n• **Resume (PDF):** https://szmughal.vercel.app/Saad_Zafar_Resume.pdf\n• **LinkedIn:** ${personalData.linkedin}\n• **GitHub:** ${personalData.github}\n\nOr use the contact form right on this page to send a direct message.`,
       actions: [
+        { label: 'Download CV (PDF)', href: '/Saad_Zafar_Resume.pdf' },
         { label: 'Open Contact Form', href: '#contact' },
-        { label: 'Email Saad Directly', href: `mailto:${personalData.email}` },
         { label: 'LinkedIn Profile', href: personalData.linkedin },
       ],
       suggestions: [

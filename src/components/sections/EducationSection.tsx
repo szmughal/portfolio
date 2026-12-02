@@ -1,5 +1,5 @@
 import React from 'react';
-import { GraduationCap, Network, Languages, Timer, Server, Zap, Globe } from 'lucide-react';
+import { GraduationCap, Network, Languages, Timer, Server, Zap, Globe, Award, Sparkles } from 'lucide-react';
 import { metricsData } from '@/data/metrics';
 import { educationData } from '@/data/education';
 import { Eyebrow, headingClass } from '@/components/ui/Section';
@@ -39,6 +39,22 @@ const moments: Moment[] = [
     bigSuffix: m.suffix,
     icon: metricIcons[m.id],
   })),
+  {
+    id: 'award-scraper',
+    kicker: 'Key Achievement · Sales Ops',
+    title: 'Automated AI Lead Scraper',
+    body: 'Engineered agentic AI scraping & enrichment pipelines (Claude Code, Antigravity, ChatGPT) delivering qualified B2B leads into Mailchimp & GoHighLevel.',
+    big: 'AI',
+    icon: <Award className="h-6 w-6" />,
+  },
+  {
+    id: 'award-aeo-geo',
+    kicker: 'Key Achievement · Organic Leads',
+    title: 'SEO, AEO & GEO LLM Ranking',
+    body: 'Executed On-Page SEO, Technical SEO, and AEO/GEO across 8+ live websites to rank on Google and LLM models (ChatGPT, Claude, Gemini, Perplexity).',
+    big: 'GEO',
+    icon: <Sparkles className="h-6 w-6" />,
+  },
   ...educationData.map((e) => ({
     id: e.id,
     kicker: e.badge,
