@@ -20,8 +20,8 @@ export const experienceData: ExperienceItem[] = [
     bulletPoints: [
       "Direct the complete IT function as sole authority: technology infrastructure, IT procurement, cybersecurity standards, network stability, and multi-tier end-user support.",
       "Engineered and deployed an in-house OCR pipeline parsing multi-page scanned PDF invoices and bank statements into QuickBooks-ready spreadsheets—cutting monthly data-entry time by 85%.",
-      "Administer enterprise Google Workspace, monitor endpoints via Symantec management console, enforce SPF/DKIM/DMARC records, and maintain Mega Cloud + weekly encrypted EaseUS local backups.",
-      "Built agentic AI scraping workflows (Claude Code, Antigravity, ChatGPT) into Mailchimp/GoHighLevel and optimized web assets for Answer Engine & Generative Engine Optimization (AEO/GEO).",
+      "Administer enterprise Google Workspace, monitor endpoints via Symantec SEPM management console, enforce SPF/DKIM/DMARC records, and maintain Mega Cloud + weekly encrypted EaseUS local backups.",
+      "Built agentic AI scraping workflows (Claude Code, Antigravity, ChatGPT) into Mailchimp/GoHighLevel, and executed On-Page SEO, Technical SEO, and Answer/Generative Engine Optimization (AEO/GEO) to rank in LLM models and receive organic leads.",
     ],
     accentColor: "emerald",
   },
@@ -33,7 +33,7 @@ export const experienceData: ExperienceItem[] = [
     period: "March 2024 — June 2025",
     bulletPoints: [
       "Configured and maintained office LAN hardware, troubleshooting laptops, desktops, and network printers for uninterrupted daily operations.",
-      "Built, launched, and maintain 5+ live production websites (custom static sites and WordPress/Elementor) with full DNS, SSL encryption, CDN caching, and mobile responsiveness.",
+      "Built, launched, and maintain 8+ live production websites (custom static/Next.js sites and WordPress/Elementor) with full DNS, SSL encryption, CDN caching, On-Page & Technical SEO, and mobile responsiveness.",
       "Authored targeted technical blog articles and SEO content assets driving first-page Google rankings, alongside GoHighLevel CRM SMS/email/call-routing funnels.",
     ],
     accentColor: "cobalt",

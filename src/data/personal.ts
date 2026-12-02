@@ -42,7 +42,7 @@ export const personalData: PersonalInfo = {
   bioParagraphs: [
     "Promoted to lead complete IT operations at Enter and Post LLC, I direct enterprise cybersecurity, Google Workspace administration, hybrid Mega Cloud and encrypted EaseUS backups, and multi-tier end-user support at 99.9% uptime.",
     "Across 8+ years spanning Standard Chartered Bank, Soneri Bank, and manufacturing operations at Universal BrushWares, I have managed Cisco routing and switching, Active Directory domains, Linux servers, and Odoo ERP across Inventory, Sales, Purchase, and Manufacturing modules.",
-    "Where manual accounting or lead bottlenecks slow teams down, I build practical automation: an in-house Python OCR pipeline that turns multi-page scanned PDFs into QuickBooks-ready Excel workbooks (cutting entry time by 85%), paired with production web deployments and AEO/GEO search optimization.",
+    "Where manual accounting or lead bottlenecks slow teams down, I build practical automation: an in-house Python OCR pipeline that turns multi-page scanned PDFs into QuickBooks-ready Excel workbooks (cutting entry time by 85%), paired with 8+ live production websites, On-Page & Technical SEO, and AEO/GEO implementation to rank in LLM models for organic leads.",
   ],
   trustedOrgs: [
     "Enter and Post LLC",

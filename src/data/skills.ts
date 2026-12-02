@@ -79,8 +79,8 @@ export const skillsData: SkillItem[] = [
     category: "Web Architecture, SEO & AEO/GEO",
     title: "Web Architecture, SEO & AEO/GEO",
     description:
-      "WordPress/Elementor and custom static or Next.js production deployments with full DNS, SSL, and CDN caching, technical blog SEO, Answer/Generative Engine Optimization (AEO/GEO), and GoHighLevel CRM workflows.",
-    tags: ["On/Off-Page SEO", "AEO / GEO", "GoHighLevel CRM"],
+      "8+ live production websites (WordPress/Elementor, custom static & Next.js) with full DNS, SSL, and CDN caching, On-Page SEO & Technical SEO, implementing AEO & GEO to rank in LLM models for organic leads, and GoHighLevel CRM workflows.",
+    tags: ["On-Page & Technical SEO", "AEO / GEO (LLM Ranking)", "8+ Live Websites"],
     icon: "manage_search",
     colSpan: "lg:col-span-6",
     accentColor: "slate",
