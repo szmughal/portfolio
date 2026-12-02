@@ -53,7 +53,7 @@ export const experienceData: ExperienceItem[] = [
   },
   {
     id: "exp-4",
-    role: "Resident Engineer (Deputed to Soneri Bank)",
+    role: "IT Support Engineer (Deputed to Soneri Bank)",
     company: "BCI Pvt Ltd",
     location: "Karachi, Pakistan",
     period: "August 2021 — December 2021",
@@ -77,7 +77,7 @@ export const experienceData: ExperienceItem[] = [
   },
   {
     id: "exp-6",
-    role: "IT Support Specialist (Deputed to Standard Chartered Bank)",
+    role: "Resident Engineer (Deputed to Standard Chartered Bank)",
     company: "Inbox Business Technologies",
     location: "Karachi, Pakistan",
     period: "August 2018 — January 2021",
