@@ -56,12 +56,12 @@ export const stackElements: StackElement[] = [
   { symbol: 'Oc', name: 'OCR', family: 'automation', note: 'Multi-page statements to validated rows.' },
   { symbol: 'Cc', name: 'Claude Code', family: 'automation', note: 'Agentic build and scraping workflows.' },
   { symbol: 'Gp', name: 'ChatGPT', family: 'automation', note: 'Content and CRM automation.' },
-  { symbol: 'Mc', name: 'Mailchimp', family: 'automation', note: 'Lead pipelines fed by scrapers.' },
+  { symbol: 'Mc', name: 'Mailchimp', family: 'automation', note: 'Email campaigns for AI-scraped sales leads.' },
 
-  { symbol: 'Wp', name: 'WordPress', family: 'web', note: 'Elementor production sites.' },
+  { symbol: 'Wp', name: 'WordPress', family: 'web', note: 'Elementor production sites (8+ live).' },
   { symbol: 'Nx', name: 'Next.js', family: 'web', note: 'Custom static and React deployments.' },
   { symbol: 'Ss', name: 'DNS / SSL / CDN', family: 'web', note: 'Hardened, cached deployments.' },
-  { symbol: 'Se', name: 'SEO', family: 'web', note: 'On-page structure and off-page authority.' },
-  { symbol: 'Ae', name: 'AEO / GEO', family: 'web', note: 'Answer and generative engine optimization.' },
-  { symbol: 'Gh', name: 'GoHighLevel', family: 'web', note: 'CRM SMS, email and call-routing funnels.' },
+  { symbol: 'Se', name: 'SEO', family: 'web', note: 'On-Page SEO & Technical SEO.' },
+  { symbol: 'Ae', name: 'AEO / GEO', family: 'web', note: 'LLM ranking for organic leads.' },
+  { symbol: 'Gh', name: 'GoHighLevel', family: 'web', note: 'Meta Ads integration: live lead dashboard + email & SMS outreach.' },
 ];

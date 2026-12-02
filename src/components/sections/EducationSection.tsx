@@ -43,7 +43,7 @@ const moments: Moment[] = [
     id: 'award-scraper',
     kicker: 'Key Achievement · Sales Ops',
     title: 'Automated AI Lead Scraper',
-    body: 'Engineered agentic AI scraping & enrichment pipelines (Claude Code, Antigravity, ChatGPT) delivering qualified B2B leads into Mailchimp & GoHighLevel.',
+    body: 'Built agentic AI lead-scraping pipelines (Claude Code, Antigravity, ChatGPT) to find new B2B leads for the sales team to contact via calls & Mailchimp, alongside Meta-integrated GoHighLevel CRM for real-time lead dashboard updates and email/SMS outreach.',
     big: 'AI',
     icon: <Award className="h-6 w-6" />,
   },

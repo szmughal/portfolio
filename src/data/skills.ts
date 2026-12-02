@@ -30,7 +30,7 @@ export const skillsData: SkillItem[] = [
     category: "In-House OCR & Agentic Automation",
     title: "In-House OCR & Agentic Automation",
     description:
-      "Custom PDF-to-Excel OCR pipeline converting scanned multi-page invoices and bank statements into QuickBooks-ready workbooks (-85% entry time), plus Python scraping and Claude Code / Antigravity / ChatGPT CRM pipelines.",
+      "Custom PDF-to-Excel OCR pipeline converting scanned multi-page invoices and bank statements into QuickBooks-ready workbooks (-85% entry time), plus agentic AI lead scrapers (Claude Code, Antigravity, ChatGPT) powering outbound sales calls & Mailchimp outreach.",
     tags: ["QuickBooks OCR", "Python Automation", "Agentic AI"],
     icon: "memory",
     colSpan: "lg:col-span-5",
@@ -79,7 +79,7 @@ export const skillsData: SkillItem[] = [
     category: "Web Architecture, SEO & AEO/GEO",
     title: "Web Architecture, SEO & AEO/GEO",
     description:
-      "8+ live production websites (WordPress/Elementor, custom static & Next.js) with full DNS, SSL, and CDN caching, On-Page SEO & Technical SEO, implementing AEO & GEO to rank in LLM models for organic leads, and GoHighLevel CRM workflows.",
+      "8+ live production websites (WordPress/Elementor, custom static & Next.js) with full DNS, SSL, and CDN caching, On-Page SEO & Technical SEO, implementing AEO & GEO to rank in LLM models for organic leads, and Meta-integrated GoHighLevel CRM workflows (real-time lead dashboard + email & SMS outreach).",
     tags: ["On-Page & Technical SEO", "AEO / GEO (LLM Ranking)", "8+ Live Websites"],
     icon: "manage_search",
     colSpan: "lg:col-span-6",

@@ -21,7 +21,7 @@ export const experienceData: ExperienceItem[] = [
       "Direct the complete IT function as sole authority—overseeing IT procurement, cybersecurity standards, network stability, and multi-tier end-user support for local and remote teams across time zones.",
       "Administer enterprise Google Workspace, monitor endpoints via Symantec SEPM management console, enforce SPF/DKIM/DMARC records, and maintain Mega Cloud + weekly encrypted EaseUS local backups.",
       "Engineered Statement Ops (in-house Python OCR & mathematical verification pipeline) converting multi-page scanned PDF bank statements/invoices into QuickBooks-ready Excel (.xlsx) & CSV batches—cutting monthly accounting data-entry time by 85%.",
-      "Built automated agentic AI lead scrapers (Claude Code, Antigravity, ChatGPT) feeding qualified B2B leads into Mailchimp/GoHighLevel for the sales team, and executed On-Page SEO, Technical SEO, and AEO/GEO to rank in LLM models and receive organic leads.",
+      "Built automated agentic AI lead scrapers (Claude Code, Antigravity, ChatGPT) to discover new B2B leads for the sales team to contact via phone calls and Mailchimp campaigns, and executed On-Page SEO, Technical SEO, and AEO/GEO to rank in LLM models and receive organic leads.",
     ],
     accentColor: "emerald",
   },
@@ -34,7 +34,7 @@ export const experienceData: ExperienceItem[] = [
     bulletPoints: [
       "Configured and maintained office LAN hardware, troubleshooting laptops, desktops, and network printers for uninterrupted daily operations.",
       "Built, launched, and maintain 8+ live production websites (custom static/Next.js builds and responsive WordPress/Elementor installations) with full DNS, SSL encryption, CDN caching, and mobile responsiveness.",
-      "Authored targeted technical blog articles and structured content assets strengthening domain authority, alongside GoHighLevel CRM automated SMS, email, and inbound call-routing funnels.",
+      "Authored targeted technical blog articles and structured content assets strengthening domain authority, and integrated GoHighLevel CRM with Meta Ads so new leads update the dashboard automatically and trigger email and SMS outreach.",
     ],
     accentColor: "cobalt",
   },
