@@ -30,15 +30,15 @@ const INITIAL_MESSAGE: ChatMessage = {
   id: 'welcome',
   role: 'assistant',
   content:
-    "Hi! I'm **Saad AI**, trained on Saad Zafar's 8+ years of enterprise IT leadership, **Statement Ops** OCR automation, Odoo ERP, and **9 live production websites**.\n\nWhat would you like to know?",
+    "Hi! I'm **Saad AI**, trained on Saad Zafar's 8+ years of enterprise IT leadership, **Statement Ops** OCR automation, Odoo ERP, and **8 live production websites**.\n\nWhat would you like to know?",
   actions: [
-    { label: 'Explore 9 Websites', href: '#work' },
+    { label: 'Explore 8 Websites', href: '#work' },
     { label: 'Statement Ops OCR', href: '#case-study' },
     { label: 'Get in Touch', href: '#contact' },
   ],
   suggestions: [
     'Tell me about Statement Ops OCR',
-    'Show all 9 live websites & SEO work',
+    'Show all 8 live websites & SEO work',
     'Enterprise IT & banking experience',
     'Odoo ERP & Cisco infrastructure',
     'How can I hire or contact Saad?',
@@ -151,7 +151,7 @@ export function AiChatbot() {
         {
           id: `bot-err-${Date.now()}`,
           role: 'assistant',
-          content: `You can reach **Saad Zafar** directly at **${personalData.email}** or **${personalData.phone}**, or browse his 9 live websites and Statement Ops OCR case study right on this page.`,
+          content: `You can reach **Saad Zafar** directly at **${personalData.email}** or **${personalData.phone}**, or browse his 8 live websites and Statement Ops OCR case study right on this page.`,
           actions: [{ label: 'Open Contact Form', href: '#contact' }],
         },
       ]);
@@ -210,7 +210,7 @@ export function AiChatbot() {
                   </span>
                 </div>
                 <p className="truncate font-mono text-[11px] text-fg-muted">
-                  Infrastructure • Statement Ops • 9 Sites
+                  Infrastructure • Statement Ops • 8 Sites
                 </p>
               </div>
             </div>
@@ -329,7 +329,7 @@ export function AiChatbot() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about Saad's IT ops, OCR, or 9 sites..."
+              placeholder="Ask about Saad's IT ops, OCR, or 8 sites..."
               aria-label="Ask Saad AI a question"
               className="h-10 flex-1 rounded-xl border border-line bg-panel px-3.5 text-[13.5px] text-fg placeholder:text-fg-subtle focus:border-signal focus:outline-none"
             />

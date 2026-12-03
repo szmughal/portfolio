@@ -71,20 +71,6 @@ export const projectsData: ProjectItem[] = [
     accentColor: "emerald",
   },
   {
-    id: "ace-wall-scholars",
-    name: "Acewall Scholars",
-    domain: "acewallscholars.org",
-    url: "https://www.acewallscholars.org/",
-    tags: ["Off-Page SEO", "Social Media Content"],
-    description:
-      "Virginia and online K-12/test-prep tutoring and mentoring organization supported with targeted Off-Page SEO authority outreach and ongoing social media content creation.",
-    imageUrl: "/projects/ace-wall-scholars.png",
-    imageAlt:
-      "Live homepage screenshot of Acewall Scholars tutoring and academic mentoring organization",
-    categories: ["off-page", "social"],
-    accentColor: "cobalt",
-  },
-  {
     id: "duncan-brooke",
     name: "Duncan Brooke",
     domain: "duncanbrooke.co.za",

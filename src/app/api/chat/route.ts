@@ -32,10 +32,10 @@ function buildKnowledgeAnswer(rawQuery: string): BotReply {
       reply: `**${matchedProject.name}** (${matchedProject.domain})\n\n${matchedProject.description}\n\n• **Deliverables:** ${matchedProject.tags.join(' · ')}\n• **Live URL:** ${matchedProject.url}`,
       actions: [
         { label: `Visit ${matchedProject.domain}`, href: matchedProject.url },
-        { label: 'View All 9 Projects', href: '#work' },
+        { label: 'View All 8 Projects', href: '#work' },
       ],
       suggestions: [
-        'Show all 9 live websites',
+        'Show all 8 live websites',
         'Tell me about Statement Ops OCR',
         'How can I contact Saad?',
       ],
@@ -55,7 +55,7 @@ function buildKnowledgeAnswer(rawQuery: string): BotReply {
         { label: 'Download Updated CV (PDF)', href: '/Saad_Zafar_Resume.pdf' },
       ],
       suggestions: [
-        'Show all 9 live websites & SEO work',
+        'Show all 8 live websites & SEO work',
         'What is Saad’s Odoo ERP experience?',
         'How can I contact Saad?',
       ],
@@ -75,7 +75,7 @@ function buildKnowledgeAnswer(rawQuery: string): BotReply {
     return {
       reply: `Saad has delivered and manages **${projectsData.length} live production websites & SEO platforms** across the US, UK/SA, and Pakistan:\n\n${projectLines}\n\nEvery deployment includes full DNS/SSL hardening, mobile responsiveness, performance tuning, and targeted On-Page/Off-Page SEO, AEO/GEO, or Social Media Content.`,
       actions: [
-        { label: 'Browse All 9 Projects', href: '#work' },
+        { label: 'Browse All 8 Projects', href: '#work' },
         { label: 'Discuss a Website or SEO Project', href: '#contact' },
       ],
       suggestions: [
@@ -117,7 +117,7 @@ function buildKnowledgeAnswer(rawQuery: string): BotReply {
       suggestions: [
         'Tell me about his banking experience',
         'Tell me about Statement Ops OCR',
-        'Show all 9 live websites',
+        'Show all 8 live websites',
       ],
     };
   }
@@ -178,7 +178,7 @@ function buildKnowledgeAnswer(rawQuery: string): BotReply {
       ],
       suggestions: [
         'Tell me about Statement Ops OCR',
-        'Show all 9 live websites',
+        'Show all 8 live websites',
         'Enterprise IT & banking experience',
       ],
     };
@@ -189,13 +189,13 @@ function buildKnowledgeAnswer(rawQuery: string): BotReply {
   return {
     reply: `Hi! I'm **Saad Zafar's AI Portfolio Assistant**.\n\n**Saad Zafar** is a hands-on **${personalData.title}** based in ${personalData.location} with **8+ years** of experience across **Enter and Post LLC**, **Universal BrushWares**, **Soneri Bank**, and **Standard Chartered Bank**.\n\n• **Core Reliability:** 99.9% uptime across Cisco networks, Linux, Active Directory, Odoo ERP, and Google Workspace.\n• **In-House OCR Automation:** Creator of **Statement Ops**, cutting QuickBooks PDF/bank-statement data entry time by **85%**.\n• **Web & SEO Architecture:** Delivered **${projectsData.length} live websites** with technical SEO, AEO/GEO, and social media content.\n• **Capabilities:** ${skillNames}.\n\nWhat would you like to explore?`,
     actions: [
-      { label: 'Explore 9 Live Websites', href: '#work' },
+      { label: 'Explore 8 Live Websites', href: '#work' },
       { label: 'Statement Ops Case Study', href: '#case-study' },
       { label: 'Contact Saad', href: '#contact' },
     ],
     suggestions: [
       'Tell me about Statement Ops OCR',
-      'Show all 9 live websites & SEO work',
+      'Show all 8 live websites & SEO work',
       'Enterprise IT & banking experience',
       'How can I hire or contact Saad?',
     ],
@@ -217,7 +217,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         reply:
-          'I can help you explore Saad Zafar’s enterprise IT experience, Statement Ops OCR engine, 9 live websites, or contact details. Ask me anything below!',
+          'I can help you explore Saad Zafar’s enterprise IT experience, Statement Ops OCR engine, 8 live websites, or contact details. Ask me anything below!',
         actions: [{ label: 'Contact Saad', href: '#contact' }],
       },
       { status: 200 }
